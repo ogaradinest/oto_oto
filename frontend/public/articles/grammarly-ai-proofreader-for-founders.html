@@ -1,0 +1,158 @@
+<!--
+title: Grammarly: the editor every solo founder is missing
+tags: AI Technology, AI Implementation
+date: 2026-11-20
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: Poor communication costs US businesses up to $1.2 trillion a year, and when you're a one-person founder with no editor on staff, every email is a test you can't afford to fail.
+author: cristian
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.3); color: #FF6B2C; font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+  }
+</style>
+
+<p class="ob-lead">You've just finished a quick email to a potential client, maybe a quote, maybe a reply to an enquiry, and you're about to hit send when something nags at you. Was that third sentence a typo, or did autocorrect just change your price from £500 to £5000? You don't have an office manager glancing over your shoulder before you send things. You don't have an editor on staff. For a one-person business, every outgoing email is doing the job a whole communications team would do somewhere bigger, and right now nobody is checking it before it lands.</p>
+
+<div class="ob-callout">
+  <p>Ineffective communication costs US businesses up to $1.2 trillion a year, according to Grammarly's own research with The Harris Poll, and a fifth of business leaders say a slip like that has cost them a deal.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">$1.2T</div>
+    <div class="ob-stat-label">estimated annual cost to US businesses from ineffective communication, per Grammarly and The Harris Poll's State of Business Communication study</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">7.47 hrs</div>
+    <div class="ob-stat-label">time leaders estimate their teams lose every week to communication problems, nearly a full working day gone</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">1 in 5</div>
+    <div class="ob-stat-label">business leaders who say they've personally lost a deal or piece of business because of a communication slip</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1: WHAT GRAMMARLY CATCHES ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What Grammarly actually catches</h2>
+  <p class="ob-section-sub">It goes well past red squiggly lines under typos</p>
+
+  <p class="ob-p">Spellcheck catches typos. Grammarly goes further, it flags when an email reads as too blunt for a first enquiry, too vague for a quote, or just off in tone for whoever's reading it. It runs as a browser extension, so it works wherever you already type: Gmail, Google Docs, LinkedIn, your CRM, not just one app you have to remember to open.</p>
+  <p class="ob-p">Take a two-person web design studio sending out around ten client proposals a month, one founder doing all the writing, no copy editor on hand. Grammarly's tone checker kept flagging her proposals to first-time enquiries as overly formal, almost cold. She loosened the wording, kept the structure, and started closing noticeably more of those early conversations, something like £3,000 extra in signed work over the following quarter.</p>
+</div>
+
+<!-- ─── SECTION 2: SETTING IT UP ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Setting it up without hiring an editor</h2>
+  <p class="ob-section-sub">Free covers the basics, around $12 a month covers the rest</p>
+
+  <p class="ob-p">The free plan already catches grammar, clarity and basic tone issues across your browser, email and docs, no card required. The paid Pro plan, around $12 a month, adds a style guide and brand tones feature so every email, proposal and post stays consistent with how your business actually sounds, plus a bigger allowance for AI-assisted rewriting when you're stuck staring at a blank reply.</p>
+  <p class="ob-p">Setup is genuinely quick. Install the browser extension, sign in, connect your email. If you go Pro, spend ten minutes writing a one-page style guide: which words you avoid, how formal you want to sound, how you sign off. That one document is what stops the tool flattening your voice into something generic.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Install the browser extension</span>
+    <span class="ob-badge">Turn on tone detection for outgoing email</span>
+    <span class="ob-badge">Write a one-page style guide if you upgrade</span>
+    <span class="ob-badge">Review suggestions, don't accept everything blind</span>
+  </div>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions founders ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will Grammarly make my writing sound generic, like everyone else's?</p>
+    <p class="ob-faq-a">Not if you set up a style guide with your own phrases and preferred tone. That feature exists specifically to protect your voice, not flatten it.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I need the paid plan to get value from it?</p>
+    <p class="ob-faq-a">No. The free plan already catches most grammar, clarity and tone issues. Upgrade once you want a style guide or heavier AI rewriting.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is it safe to run client proposals or contracts through it?</p>
+    <p class="ob-faq-a">Treat it like any other cloud tool: avoid pasting anything genuinely confidential, and check your plan's data settings if that matters to your business.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Does it only work in Gmail and Google Docs?</p>
+    <p class="ob-faq-a">No, it runs as a browser extension, so it works in most places you type online, including LinkedIn, Slack and your CRM.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>A solo founder or a five-person team can't budget for a dedicated editor or a communications hire, but every email, proposal and social post is still doing that job somewhere down the line. One careless message costs more when you don't have ten other touchpoints to fall back on, which is exactly why a tool priced under a client lunch is worth setting up this week, not filed away for later.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, install Grammarly's free browser extension and turn on tone detection for outgoing email. Read what it flags on your next three client messages before you send them, then decide for yourself whether it earned its place.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more practical AI tool picks like this one?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">For the marketing copy side of writing, <a class="ob-link" href="#/articles/jasper-ai-writing-tool-for-founders">how Jasper AI handles the marketing copy side of writing</a> is a useful next read, and if you haven't nailed the pitch itself yet, <a class="ob-link" href="#/articles/write-a-value-proposition-with-ai">writing your value proposition with AI before you launch</a> covers that groundwork.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.businesswire.com/news/home/20220125005525/en/Grammarly-and-Harris-Poll-Research-Estimates-U.S.-Businesses-Lose-1.2-Trillion-Annually-to-Poor-Communication" target="_blank" rel="noopener noreferrer">Grammarly and The Harris Poll, State of Business Communication: The Backbone of Business Is Broken</a>; <a href="https://www.grammarly.com/plans" target="_blank" rel="noopener noreferrer">Grammarly, Plans and pricing</a>.</p>
