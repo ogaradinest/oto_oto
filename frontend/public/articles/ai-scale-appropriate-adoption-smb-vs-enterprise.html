@@ -1,0 +1,186 @@
+<!--
+title: Why small firms that win with AI start with just one task
+tags: AI Strategy, AI Implementation
+date: 2026-11-22
+image: https://images.unsplash.com/photo-1591696205602-2f950c417cb9?w=1200&q=80
+excerpt: Cost and skills, not lack of interest, are why most small businesses have not adopted AI. The ones getting real results did not try to replicate what a large enterprise builds.
+author: cristian
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.3); color: #FF6B2C; font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">A nationally representative survey of 1,320 UK small businesses, run by Enterprise Nation's Tech Hub with Google, Sage, Dell Technologies and Square, found that only 21% use AI regularly, and just 6% have it embedded into daily work across the business. Denmark's young enterprises, by comparison, sit at 42% adoption, according to the IMF. Separately, the FSB's own November 2025 survey found that among the small firms that have adopted AI, 59% report improved productivity, 24% report higher revenue, and 22% report it helped the business grow. The gap between those two sets of numbers is the real story. Adoption is low, but where it happens properly, the results are genuinely good. The businesses closing that gap are not the ones trying to build what a large company builds.</p>
+
+<div class="ob-callout">
+  <p>When asked what is actually holding them back, 53% of UK SMEs cited cost and 46% cited a lack of skills, well ahead of concerns about the technology itself. The barrier is rarely interest. Over half already believe stronger AI capability would improve the quality, consistency, or speed of what they offer.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">21%</div>
+    <div class="ob-stat-label">of UK small businesses use AI regularly, only 6% have it embedded into daily work across the business (Enterprise Nation / Google / Sage / Dell / Square, 2026)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">53% / 46%</div>
+    <div class="ob-stat-label">of UK SMEs cite cost and lack of skills, respectively, as the top barriers to adopting AI (Enterprise Nation, 2026)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">59% / 24% / 22%</div>
+    <div class="ob-stat-label">of small firms already using AI report improved productivity, higher revenue, and business growth respectively (FSB, November 2025)</div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">The gap is not interest, it is cost and skills</h2>
+  <p class="ob-section-sub">Most owners already believe AI would help</p>
+
+  <p class="ob-p">More than half of the small businesses surveyed already think stronger AI capability would improve the quality, consistency, or speed of their products or services, and 45% think it would make them more resilient to economic shocks. The barrier is not scepticism. It is that cost and a lack of in-house skills sit well ahead of every other concern, including privacy and time. This matters because most advice aimed at closing the AI gap assumes the problem is convincing owners AI is worth doing. The data says most owners are already convinced. What is missing is a way to start that does not require a budget or a skillset a five-person business does not have.</p>
+
+  <div class="ob-compare-grid">
+    <div class="ob-compare-card">
+      <div class="ob-compare-label">At a glance</div>
+      <div class="ob-compare-row"><span class="ob-compare-name">UK small businesses using AI regularly</span><span class="ob-compare-num">21%</span></div>
+      <div class="ob-compare-row"><span class="ob-compare-name">Embedded into daily work across the business</span><span class="ob-compare-num">6%</span></div>
+      <div class="ob-compare-row"><span class="ob-compare-name">Denmark, young enterprises (IMF)</span><span class="ob-compare-num">42%</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">The businesses seeing results did not build a department</h2>
+  <p class="ob-section-sub">One task, not a transformation programme</p>
+
+  <p class="ob-p">The gap between low overall adoption and strong reported results among adopters points to a specific pattern: small businesses that succeed with AI are not attempting the multi-year, committee-led rollouts built for organisations with dedicated technology teams. They pick one task, usually something already routine and time-consuming, put an off-the-shelf tool against it, and stick with it long enough to see whether it actually helps. The FSB's productivity and revenue figures come from businesses doing exactly this, not from businesses running enterprise-style AI governance programmes at small-business scale.</p>
+
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">What 'good' looks like at small-business scale</h2>
+  <p class="ob-section-sub">Measure against your own outcome, not a maturity scorecard</p>
+
+  <p class="ob-p">A useful, scale-appropriate version of AI adoption looks like this: one specific task, one off-the-shelf tool rather than a custom build, one named person who owns it and checks its output, and a plain measure of whether it actually saved time or made money after a defined trial period. None of this requires the governance committees, phased rollouts, or maturity models built for organisations many times the size. It requires picking something narrow enough to judge honestly within a few weeks.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">One task, not a programme</span>
+    <span class="ob-badge">An off-the-shelf tool, not a custom build</span>
+    <span class="ob-badge">One named owner checking results</span>
+  </div>
+</div>
+
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Why is AI adoption so much lower among UK small businesses than large companies?</p>
+    <p class="ob-faq-a">A 2026 survey of 1,320 UK small businesses found only 21% use AI regularly, and just 6% have it embedded into daily work. Cost (53%) and a lack of in-house skills (46%) were cited as the top barriers, well ahead of scepticism about the technology itself.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do small businesses that adopt AI actually see results?</p>
+    <p class="ob-faq-a">Among small firms already using AI, the FSB's November 2025 survey found 59% report improved productivity, 24% report higher revenue, and 22% report it helped the business grow. The results exist. Getting there is the harder part for most small firms.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Should a small business try to copy how large enterprises approach AI?</p>
+    <p class="ob-faq-a">No. Enterprise-style AI programmes rely on governance committees, dedicated budgets, and technology teams most small businesses do not have. Businesses seeing real results typically pick one specific, narrow task and one off-the-shelf tool, rather than attempting a broader transformation programme.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What does a realistic first AI project look like for a small business?</p>
+    <p class="ob-faq-a">One task that is already routine and time-consuming, an off-the-shelf tool rather than anything custom-built, one named person responsible for checking its output, and a plain measure of whether it saved time or money after a set trial period.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>A small business does not have the spare budget or headcount to run an AI programme modelled on a Fortune 500 company, and trying to do so is a common reason adoption stalls before it starts. The FSB and Enterprise Nation data both point the same direction: narrow, well-chosen, properly owned AI use delivers real productivity and revenue gains at small-business scale, without needing anything close to enterprise infrastructure.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, pick the single most time-consuming routine task in the business and identify one off-the-shelf AI tool that could plausibly help with it. Give it a four-week trial with one named person checking the results, and measure the actual time or cost saved before deciding whether to continue.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want help working out where AI could save you the most time?</p>
+  <a class="ob-cta-btn" href="https://calendar.app.google/UugK49VvNqpE7iJN8" target="_blank" rel="noopener noreferrer">Book a free call with otobrothers</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">See also: <a class="ob-link" href="#/articles/ai-organisational-readiness-three-checks">three readiness checks before starting an AI project</a> and <a class="ob-link" href="#/articles/ai-agent-ownership-accountability-smb">why a named owner matters more than a committee</a> and <a class="ob-link" href="#/articles/ai-tool-selection-pilot-tactics-smb">how to pilot an AI tool before committing</a> and <a class="ob-link" href="#/articles/ai-mvp-development-smb">why a minimal first version beats a big-bang rollout</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.intelligentsme.tech/2026/06/30/only-one-in-five-small-businesses-regularly-use-ai-major-new-research-finds/" target="_blank" rel="noopener noreferrer">Enterprise Nation Tech Hub with Google, Sage, Dell Technologies and Square, UK SME Digital and AI Adoption: The state of play in 2026 (via Intelligent SME.tech)</a>; <a href="https://www.fsb.org.uk/resources/policy-reports/redefining-intelligence-MCKHTFHSTCMVGF5BPKCDHVF73FGU" target="_blank" rel="noopener noreferrer">FSB, Redefining Intelligence policy report</a>.</p>
