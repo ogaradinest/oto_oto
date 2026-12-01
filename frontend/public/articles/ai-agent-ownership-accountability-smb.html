@@ -1,0 +1,185 @@
+<!--
+title: Why AI projects need one named owner, not a committee
+tags: AI Governance, AI Strategy
+date: 2026-11-21
+image: https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80
+excerpt: As AI tools get more autonomous, the gap between businesses that get value from them and those that do not comes down to one thing: whether a specific person actually owns each system.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.3); color: #FF6B2C; font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">McKinsey's 2026 AI Trust Maturity Survey, drawn from around 500 organisations, found that businesses with explicit, named ownership for their AI systems score an average of 2.6 on its maturity scale. Businesses without that clear accountability score 1.8. Separately, Deloitte's research on operating models for AI agents found that 84% of companies have not redesigned a single job role to fit AI, even as they expect automation to take on more of the work. Every new tool that arrives with the ability to act on its own, not just answer questions, widens that gap further. The fix costs nothing and needs no new hire. It needs one specific person whose job description now includes this system.</p>
+
+<div class="ob-callout">
+  <p>Gartner expects at least 15% of daily work decisions to be made by digital agents rather than people by 2028. Deloitte's advice for that shift is blunt: decide now what an agent can do on its own, what needs a human sign-off first, and what always gets escalated, before you add the next tool rather than after something goes wrong.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">2.6 vs 1.8</div>
+    <div class="ob-stat-label">average AI maturity score for organisations with a named, accountable owner for AI systems versus those without one (McKinsey, 2026)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">84%</div>
+    <div class="ob-stat-label">of companies have not redesigned any job role to fit AI, even as automation expectations rise (Deloitte, 2026)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">15%</div>
+    <div class="ob-stat-label">of daily work decisions Gartner expects digital agents to make by 2028, up from close to zero today</div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">Why 'someone uses it' is not the same as 'someone owns it'</h2>
+  <p class="ob-section-sub">The accountability gap McKinsey measured</p>
+
+  <p class="ob-p">McKinsey's survey found the maturity gap between businesses with and without a named AI owner was one of the clearest predictors in the entire dataset. Plenty of small businesses already have a member of staff who uses an AI tool daily. Far fewer have decided, in writing, that this specific person is responsible for noticing when it produces a wrong answer, deciding whether to keep using it, and reporting problems upward. Use without ownership is exactly the gap the maturity scores are picking up.</p>
+
+  <div class="ob-compare-grid">
+    <div class="ob-compare-card">
+      <div class="ob-compare-label">At a glance</div>
+      <div class="ob-compare-row"><span class="ob-compare-name">Named AI owner in place</span><span class="ob-compare-num">2.6 average maturity score</span></div>
+      <div class="ob-compare-row"><span class="ob-compare-name">No clear accountability</span><span class="ob-compare-num">1.8 average maturity score</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">The three questions Deloitte says every AI deployment needs answered</h2>
+  <p class="ob-section-sub">Decision rights, before the tool goes live</p>
+
+  <p class="ob-p">Deloitte's research on agent-based operating models points to three specific questions worth answering before adding any tool that can act rather than just respond: what can this system decide entirely on its own, what does it need a human to approve first, and what should always be escalated regardless of how confident the system seems. Most small businesses skip this step entirely and discover the answer only after the tool has already done something nobody signed off on.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">What the AI decides alone</span>
+    <span class="ob-badge">What needs sign-off first</span>
+    <span class="ob-badge">What always escalates to a person</span>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">You do not need a new hire, you need a named person</h2>
+  <p class="ob-section-sub">Ownership is a role addition, not a job posting</p>
+
+  <p class="ob-p">For a small business, this rarely means creating a new position. It means writing one sentence into an existing job description: naming the person who checks this specific tool's output, decides when to trust it, and flags problems. Deloitte's finding that 84% of companies have not redesigned any role for AI is not a call for a reorganisation. It is a gap that a single sentence, added to a person's actual responsibilities, closes for free.</p>
+
+</div>
+
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Does a small business need a dedicated AI manager role?</p>
+    <p class="ob-faq-a">No. McKinsey's research found the maturity gap comes from having a named, accountable owner for each AI system, not from creating a new job title. An existing team member's responsibilities can simply be expanded to include this.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What is the actual difference a named AI owner makes?</p>
+    <p class="ob-faq-a">Organisations with explicit ownership for their AI systems scored an average of 2.6 on McKinsey's 2026 maturity scale, versus 1.8 for those without clear accountability, one of the strongest predictors identified in the survey.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What should be decided before adding an AI agent that can take actions on its own?</p>
+    <p class="ob-faq-a">Deloitte's research recommends settling three things upfront: what the system can decide entirely by itself, what requires a human to approve first, and what should always be escalated to a person regardless of how confident the system appears.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Why does this matter more now than it did a couple of years ago?</p>
+    <p class="ob-faq-a">Gartner expects at least 15% of daily work decisions to be made by digital agents rather than people by 2028. As tools shift from answering questions to taking actions, the cost of having nobody clearly responsible for checking them grows accordingly.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>A small business is the least likely to have a formal AI committee and the most likely to have a single person quietly running an AI tool without anyone having agreed what happens if it gets something wrong. Naming an owner costs nothing and takes minutes, and McKinsey's data suggests it is one of the highest-leverage steps available before adding another AI tool to the business.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, list every AI tool currently used in the business and write one name next to each one: the person responsible for checking its output and deciding when to trust it. If a tool has no name next to it, that is the one to fix first, before adding anything new.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want help working out where AI could save you the most time?</p>
+  <a class="ob-cta-btn" href="https://calendar.app.google/UugK49VvNqpE7iJN8" target="_blank" rel="noopener noreferrer">Book a free call with otobrothers</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">See also: <a class="ob-link" href="#/articles/ai-organisational-readiness-three-checks">the three readiness checks before starting an AI project</a> and <a class="ob-link" href="#/articles/ai-leadership-visible-support-team-adoption">why visible leadership support drives adoption</a> and <a class="ob-link" href="#/articles/ai-usage-policy-staff-template">a staff-facing AI usage policy template</a> and <a class="ob-link" href="#/articles/ai-data-governance-framework">a practical framework for AI data governance</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/tech-forward/state-of-ai-trust-in-2026-shifting-to-the-agentic-era" target="_blank" rel="noopener noreferrer">McKinsey, State of AI trust in 2026: Shifting to the agentic era</a>; <a href="https://www.deloitte.com/us/en/insights/topics/talent/operating-models-for-humans-ai-agents.html" target="_blank" rel="noopener noreferrer">Deloitte Insights, Rethinking operating models for humans with agents</a>.</p>
