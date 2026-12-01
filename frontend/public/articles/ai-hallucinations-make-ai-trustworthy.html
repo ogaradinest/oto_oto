@@ -1,0 +1,171 @@
+<!--
+title: The real reason AI output feels untrustworthy isn't the AI
+tags: AI Governance, AI Technology
+date: 2026-11-28
+image: https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80
+excerpt: 66% of employees use AI output without checking it, KPMG found — and that habit, not the technology, is what makes AI feel untrustworthy.
+author: cristian
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.3); color: #FF6B2C; font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">You asked an AI chatbot something about your own trade, it answered with total confidence, and half of it was wrong. So you closed the tab and filed AI under 'not for serious work'. Completely understandable — and almost completely the wrong lesson. The mistake wasn't trusting AI. It was using it the one way it's genuinely bad at: as an oracle answering from memory, with nobody checking.</p>
+
+<div class="ob-callout">
+  <p>66% of employees rely on AI output without checking its accuracy, KPMG found — the trust problem lives in the workflow, not the tool.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">66%</div>
+    <div class="ob-stat-label">of employees rely on AI output without evaluating its accuracy — KPMG / University of Melbourne study of 48,000 people across 47 countries</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">0.7%</div>
+    <div class="ob-stat-label">hallucination rate of the best model when summarising documents it is actually given, per Vectara's public leaderboard</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">1,668</div>
+    <div class="ob-stat-label">court cases worldwide involving invented AI citations by July 2026 (Charlotin database) — nearly all from unchecked, ungrounded use</div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">The myth, and the kernel of truth in it</h2>
+  <p class="ob-section-sub">Yes, AI makes things up. No, that doesn't make it useless.</p>
+
+  <p class="ob-p">The fear is legitimate. A public database now tracks 1,668 court cases where someone filed documents citing case law the AI simply invented. But look closer and nearly every disaster shares the same setup: an open-ended question, a fluent answer from the model's memory, and nobody checking before it went out the door. Asked to answer from general knowledge, a model can get a worrying share of factual claims wrong. Given a specific document and told to work only from that, the best models now err under 1% of the time — Vectara's public leaderboard measures exactly this, monthly. Same technology, wildly different risk. The variable is the setup, not the machine.</p>
+
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">The two-rule fix</h2>
+  <p class="ob-section-sub">Ground it, then check it — that's the whole system</p>
+
+  <p class="ob-p">Rule one: give the AI your material — the price list, the policy, the contract — and tell it to answer only from that, and to say 'not in the document' when the answer isn't there. Rule two: a human reads anything before it leaves the building. That's the entire system. Picture a six-person lettings agency (illustrative, not a client) that feeds its own tenancy policy into an AI assistant to draft tenant emails. Drafting drops from roughly 20 minutes to 4, the office manager spends a minute reviewing each one, and catches maybe one wobbly claim a week. That's a better error rate than most tired humans manage on a Friday afternoon — and with a paper trail.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Feed it your documents</span>
+    <span class="ob-badge">Ask it to cite its source</span>
+    <span class="ob-badge">'Not in the document' is a valid answer</span>
+    <span class="ob-badge">Human review before send</span>
+  </div>
+</div>
+
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What exactly is an AI hallucination?</p>
+    <p class="ob-faq-a">A confident, plausible-sounding answer the model made up. It isn't lying — it's filling a gap with what a good answer usually looks like. Grounding it in real documents shrinks the gaps.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Which AI tool makes the fewest things up?</p>
+    <p class="ob-faq-a">Rankings shift monthly — Vectara publishes a free public leaderboard. But how you use the tool moves the error rate far more than which brand you pick.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Can I eliminate hallucinations completely?</p>
+    <p class="ob-faq-a">No. You reduce them and catch the rest, exactly the way you already manage human error. Process beats perfection.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is AI safe for customer-facing work?</p>
+    <p class="ob-faq-a">Yes, with grounding plus review. Keep a human sign-off on anything legal, financial or regulated — the same rule you'd apply to a new hire.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>Big firms manage AI risk with review boards and red teams. You don't need any of that: both fixes — grounding and human review — are free, procedural, and workable in a business of three people. And KPMG's finding that 66% of employees skip the checking is quietly good news for you: the bar for doing this better than your competitors is on the floor.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>Pick one recurring writing task this week. Give the AI the source document it needs, add the line 'answer only from this document, and say not in the document if it isn't there', and have whoever owns the task review every output for five working days. Count the corrections — that number tells you exactly how much to trust it, and where.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more small business AI case studies like this one?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">See also: <a class="ob-link" href="#/articles/ai-reality-check-hype-vendor-claims">how to spot inflated AI vendor claims</a> and <a class="ob-link" href="#/articles/will-ai-replace-your-staff-uk-data">what the UK data says about AI replacing staff</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://kpmg.com/xx/en/our-insights/ai-and-technology/trust-attitudes-and-use-of-ai.html" target="_blank" rel="noopener noreferrer">KPMG / University of Melbourne — Trust, attitudes and use of AI: a global study 2025</a>; <a href="https://www.vectara.com/blog/introducing-the-next-generation-of-vectaras-hallucination-leaderboard" target="_blank" rel="noopener noreferrer">Vectara Hallucination Leaderboard</a>; <a href="https://www.damiencharlotin.com/hallucinations/" target="_blank" rel="noopener noreferrer">AI Hallucination Cases Database — Damien Charlotin</a>.</p>
