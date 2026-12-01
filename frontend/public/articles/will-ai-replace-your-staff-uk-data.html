@@ -1,0 +1,175 @@
+<!--
+title: The layoffs owners fear from AI mostly haven't happened
+tags: AI Strategy, AI Implementation
+date: 2026-11-26
+image: https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80
+excerpt: 95% of UK SMEs already using AI report zero impact on workforce size in the past year — the layoffs owners fear mostly haven't happened.
+author: cristian
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.3); color: #FF6B2C; font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">You've probably had the thought at least once: hand enough admin to AI and eventually you need fewer people. It's usually the first question SME owners ask before they'll even try a tool. But the actual UK data, gathered from businesses already using AI rather than ones speculating about it, tells a far less dramatic story.</p>
+
+<div class="ob-callout">
+  <p>Among UK SMEs already using AI, 95% report zero impact on workforce size over the past year — the layoff wave staff fear mostly hasn't arrived.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">95%</div>
+    <div class="ob-stat-label">of UK SMEs using AI report no impact on workforce size over the past year, per the BCC and Atos Future of Work: AI in the Workplace report</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">86%</div>
+    <div class="ob-stat-label">of those same SMEs say job roles have stayed unchanged too — AI is being added to existing jobs, not replacing them</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">170m</div>
+    <div class="ob-stat-label">new jobs the World Economic Forum expects globally by 2030 from AI and other shifts, against 92 million displaced — a net gain</div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">The Myth: Adopt AI, Shrink the Team</h2>
+  <p class="ob-section-sub">Why the fear feels so reasonable</p>
+
+  <p class="ob-p">The logic seems obvious: if AI can answer routine emails and chase invoices, surely you need fewer hands doing that work. Headlines about layoffs at big tech and finance firms don't help — they make cuts sound inevitable, even when your own use case is something as low-stakes as drafting social posts.</p>
+
+  <p class="ob-p">Take a nine-person marketing agency in Milton Keynes. When the owner started using AI to draft first-pass client reports and schedule social content, one account manager quietly assumed her hours were next. Six months on, the team was still nine people — just handling four more client accounts, because admin that used to eat a day a week per person now takes an hour.</p>
+
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">What SMEs Actually Using AI Report</h2>
+  <p class="ob-section-sub">Real data, not speculation</p>
+
+  <p class="ob-p">The British Chambers of Commerce and Atos surveyed businesses already using AI, not ones guessing about the future: 95% said it had no effect on headcount over the past year, and 86% said job roles hadn't changed shape either. That pattern holds because most SMEs use general tools like ChatGPT or Copilot to speed up existing jobs — drafting, summarising, scheduling — rather than redesigning how the business runs. That's augmentation, not automation, and it's the version of AI a typical UK small business is actually running this year, whatever the big-company headlines suggest.</p>
+
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">Where the Myth Has a Grain of Truth</h2>
+  <p class="ob-section-sub">One group of SMEs really is more exposed</p>
+
+  <p class="ob-p">The same research found a genuine exception: the one in ten SMEs commissioning bespoke, custom AI systems — not just using off-the-shelf tools — were more likely to expect headcount cuts. That lines up with the IPPR's warning that AI could put up to 8 million UK jobs at risk in a worst case. But the IPPR's own analysis also shows a best-case path with zero net job losses and a £306 billion boost, depending entirely on how the technology is deployed. Running general AI tools, rather than commissioning a custom system, keeps most small businesses well clear of that worst case.</p>
+
+</div>
+
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Should I tell my team we're using AI?</p>
+    <p class="ob-faq-a">Yes, plainly, and explain what it's for. Staff who hear about it secondhand assume the worst; staff told directly it's removing one specific chore usually relax fast.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Does this mean AI will never affect jobs here?</p>
+    <p class="ob-faq-a">Not never — but for SMEs using general tools for admin and drafting, current UK data shows minimal headcount impact. Risk rises mainly if you commission a custom, purpose-built system.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What's the difference between augmentation and automation?</p>
+    <p class="ob-faq-a">Augmentation means AI helps someone work faster. Automation means it replaces a task entirely. Most small business AI use today is augmentation.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How do I know which group I'm in?</p>
+    <p class="ob-faq-a">Using ChatGPT, Copilot, or an off-the-shelf industry app puts you in the low-impact majority. Commissioning a custom system that replaces a whole workflow means workforce planning belongs in that project from day one.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>For a small business, the staff-replacement fear often blocks adoption before it starts — owners avoid a genuinely useful tool to dodge a conversation they haven't had yet. The UK data suggests that conversation is easier than expected: most small firms adding AI this year aren't cutting anyone, they're giving existing staff room to take on more work, which is exactly the growth a small team needs without the cost of a new hire.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, pick one task on your own list that AI could take off your plate — invoice chasing, first-pass client emails, scheduling — try it for a week, and tell your team plainly what you're testing and why, before the rumour mill fills the gap for you.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more small business AI case studies like this one?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">See also: <a class="ob-link" href="#/articles/ai-team-training-roadmap-by-role">how to train your team once AI frees up their time</a> and <a class="ob-link" href="#/articles/ai-leadership-visible-support-team-adoption">why visible leadership support determines adoption</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://itbrief.co.uk/story/most-uk-firms-now-use-ai-as-smes-see-roles-unchanged" target="_blank" rel="noopener noreferrer">British Chambers of Commerce &amp; Atos — Future of Work: AI in the Workplace Report</a>; <a href="https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/" target="_blank" rel="noopener noreferrer">World Economic Forum — Future of Jobs Report 2025</a>; <a href="https://www.ippr.org/media-office/up-to-8-million-uk-jobs-at-risk-from-ai-unless-government-acts-finds-ippr" target="_blank" rel="noopener noreferrer">IPPR — Up to 8 million UK jobs at risk from AI unless government acts</a>.</p>
