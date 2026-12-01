@@ -1,0 +1,183 @@
+<!--
+title: Skip the £15,000 report: AI market research in minutes
+tags: AI Implementation, AI Strategy
+date: 2026-11-25
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: 43% of startups fail from poor product-market fit, and a traditional market research report costs £15,000 or more. Perplexity AI gets you a sourced first answer for the price of a coffee subscription.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.3); color: #FF6B2C; font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">Before you've made a single sale, you're meant to know things: how big is this market, who's already doing it, what people will actually pay. The usual answer is a market research report, and those cost £15,000 to £100,000, money almost no aspiring founder has pre-launch. Perplexity AI, a search tool built around cited, sourced answers instead of a wall of links, has quietly become the tool a lot of first-time founders reach for instead. It won't replace talking to real customers. It can replace the report you were never going to commission.</p>
+
+<div class="ob-callout">
+  <p>Traditional market research runs £15,000 to £100,000 a report. Perplexity can hand you a sourced, checkable first answer on market size, competitors and pricing in an afternoon, for free to about £16 a month.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">43%</div>
+    <div class="ob-stat-label">of startups that shut down cite poor product-market fit as the reason, per CB Insights</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">£15k-£100k</div>
+    <div class="ob-stat-label">typical cost of one traditional market research report, usually out of reach pre-revenue</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">~90%</div>
+    <div class="ob-stat-label">of businesses using Perplexity AI have 10 or fewer employees, built for exactly this stage</div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">What Perplexity actually does differently</h2>
+  <p class="ob-section-sub">Cited answers, not fifty tabs to sift through</p>
+
+  <p class="ob-p">A normal search engine hands you a list of links and leaves the reading to you. Perplexity reads across sources itself and returns a written answer with each source listed next to the claim, so you can check where a number came from before it lands in a pitch deck. Ask it how big the UK market is for your idea, and you get a structured answer built from current sources, not one blogger's opinion from three years ago.</p>
+
+  <p class="ob-p">Take a hypothetical case: Priya is planning a subscription box for home baking ingredients. Before writing her plan, she used Perplexity to pull together a rough UK market size, five competitors' pricing pages, and one food-safety licensing rule, all in about 40 minutes, checking each source before a number went into her plan.</p>
+
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">Where it fits before you've registered a company</h2>
+  <p class="ob-section-sub">Four jobs it's genuinely good at, pre-launch</p>
+
+  <p class="ob-p">Four jobs it handles well pre-launch: a rough market size, a competitor snapshot on pricing and positioning, a first check on whether a licence applies to your industry, and the actual words customers use when searching for something like your idea.</p>
+
+  <p class="ob-p">That's also why roughly 90% of businesses using Perplexity have 10 or fewer people. It wasn't built for a corporate research department with a six-figure budget. It was built for someone staring at a blank business plan template.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Market size, roughly</span>
+    <span class="ob-badge">Competitor pricing snapshot</span>
+    <span class="ob-badge">Licensing and regulation checks</span>
+    <span class="ob-badge">Real customer search language</span>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">The limits worth knowing</h2>
+  <p class="ob-section-sub">Where a cited answer can still mislead you</p>
+
+  <p class="ob-p">A citation isn't proof. Perplexity can misread a source, or find one that's out of date, and hand it back with total confidence either way. Verify the two or three numbers you'll put in front of an investor against the original source. No AI tool replaces talking to real prospective customers before you spend real money.</p>
+
+</div>
+
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is Perplexity AI free to use?</p>
+    <p class="ob-faq-a">There's a free tier with a daily limit on advanced searches. The paid Pro plan runs about £16 a month, a fraction of one research report.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How is this different from ChatGPT?</p>
+    <p class="ob-faq-a">Perplexity is built around live web search with a citation attached to every claim, which matters when you need to check where a number came from.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Can I use it for financial or legal decisions?</p>
+    <p class="ob-faq-a">Get oriented and find real sources, then verify anything financial or legal with an accountant or solicitor before relying on it.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What should I still do the old-fashioned way?</p>
+    <p class="ob-faq-a">Talk to real prospective customers yourself. No AI tool can tell you whether a stranger will actually pay for your idea.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>At the pre-revenue stage, every pound spent on research is a pound not spent on building the idea, which is why most aspiring founders skip research entirely. But 43% of startups still fail from a mismatch with the market that basic research would have flagged. A free-to-cheap tool giving sourced answers removes that excuse.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, before writing a business plan, open Perplexity and run three searches: your target market's real size in the UK, what your closest competitors charge, and one regulatory question for your industry. Write down the source behind each answer, and check at least one against the original before it reaches an investor.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more small business AI case studies like this one?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">See also: <a class="ob-link" href="#/articles/ai-mvp-development-smb">sizing your first AI-powered MVP</a> and <a class="ob-link" href="#/articles/ai-proof-of-concept-smb">running a proper AI proof of concept before you commit budget</a> and <a class="ob-link" href="#/articles/ai-tool-selection-pilot-tactics-smb">picking and piloting your first AI tool</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.cbinsights.com/research/report/startup-failure-reasons-top/" target="_blank" rel="noopener noreferrer">CB Insights, Why Startups Fail: Top 9 Reasons</a>; <a href="https://cascadedm.com/blog/ai-vs-traditional-market-research/" target="_blank" rel="noopener noreferrer">Cascade Digital Marketing, AI vs Traditional Market Research: The Smarter Choice for Cost, Speed &amp; Accuracy (2026)</a>; <a href="https://technologychecker.io/technology/perplexity" target="_blank" rel="noopener noreferrer">TechnologyChecker.io, Companies Using Perplexity in 2026</a>.</p>
