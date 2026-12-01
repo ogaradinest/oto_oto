@@ -1,0 +1,192 @@
+<!--
+title: Why AI content can sound right and still sound off-brand
+tags: AI Implementation, AI Technology
+date: 2026-11-23
+image: https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80
+excerpt: AI-generated marketing content measurably reads as less authentic to real customers, in a controlled study, and consistent branding is separately linked to real revenue. Keeping AI on-voice is not optional.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.3); color: #FF6B2C; font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">A 2025 study published in the International Journal of Hospitality Management measured how real customers respond to AI-generated marketing content versus human-written content, and found perceived brand authenticity, brand image, and self-brand congruity all scored significantly lower for the AI-generated version, with knock-on effects on word-of-mouth and intent to return. Separately, Marq's long-running State of Brand Consistency research links consistently presented branding to a revenue increase of up to 33%. Put together, these two findings say something small businesses using AI for content need to hear directly: AI writing content faster does not help if what it produces reads as generic, and generic reads as less trustworthy to the exact customers a small business depends on most.</p>
+
+<div class="ob-callout">
+  <p>67% of small businesses now use AI for content and SEO work, according to HubSpot's 2026 State of Marketing Report. Almost none of that adoption comes with a written brand voice reference the AI tool is actually working from, which is the single fix the research points toward.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">3 measures</div>
+    <div class="ob-stat-label">brand authenticity, brand image, and self-brand congruity all scored significantly lower for AI-generated content than human-written content in a controlled 2025 study</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">up to 33%</div>
+    <div class="ob-stat-label">revenue increase linked to consistently presented branding across channels (Marq, State of Brand Consistency)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">67%</div>
+    <div class="ob-stat-label">of small businesses now use AI for content and SEO work (HubSpot, 2026 State of Marketing Report)</div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">What the study actually found</h2>
+  <p class="ob-section-sub">It is not quality, it is authenticity</p>
+
+  <p class="ob-p">The researchers were not measuring whether AI-generated content was well written. They were measuring how real customers reacted to it emotionally: whether it felt authentic, whether it matched the brand's image, and whether it felt congruent with how the customer sees themselves. All three scored lower for the AI-generated content, and those lower scores predicted weaker word-of-mouth and weaker intent to return. A grammatically flawless AI draft can still land as impersonal, precisely because it reads like content that could have come from anywhere.</p>
+
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">Why 'AI voice' usually means 'nobody's voice'</h2>
+  <p class="ob-section-sub">The default output is trained on the average of the internet</p>
+
+  <p class="ob-p">Left with a generic instruction like 'write a social post about our new product,' most AI tools default to a tone that sounds competent, mildly upbeat, and interchangeable with a hundred competitors doing the same thing. This is not a flaw in the tool. It reflects the fact that the model has no idea what makes a specific business sound like itself unless it is told, explicitly and repeatedly, what that sounds like. Two businesses using the same AI tool with the same generic prompt will produce content that reads almost identically, which is exactly the sameness the research found customers respond to less favourably.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Generic prompt in, generic voice out</span>
+    <span class="ob-badge">Same tool, same prompt, same-sounding content</span>
+    <span class="ob-badge">Customers notice, even if they cannot say why</span>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">A brand voice checklist a small business can actually keep</h2>
+  <p class="ob-section-sub">Lightweight, not a department</p>
+
+  <p class="ob-p">None of this requires a brand team or a formal style guide. It requires three things kept in a single document: three to five real examples of past writing the business is genuinely happy with, fed to the AI tool as reference before it drafts anything new, a short list of words and phrases the business actually uses and a short list it avoids, and one standing question applied to every AI draft before it goes out: would a regular customer recognise this as coming from us specifically, not just from a business like us. That last question catches most of the generic drift the research found customers respond to.</p>
+
+  <div class="ob-barrier-grid">
+    <div class="ob-barrier-card">
+      <h4>Feed it real examples</h4>
+      <p>3-5 pieces of writing the business is proud of, given as reference every time</p>
+    </div>
+    <div class="ob-barrier-card">
+      <h4>Keep a short word list</h4>
+      <p>Phrases the business uses, and phrases it avoids</p>
+    </div>
+    <div class="ob-barrier-card">
+      <h4>Ask one question per draft</h4>
+      <p>Would a regular customer recognise this as specifically us</p>
+    </div>
+  </div>
+</div>
+
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Does AI-generated marketing content actually perform worse with real customers?</p>
+    <p class="ob-faq-a">A 2025 controlled study found perceived brand authenticity, brand image, and self-brand congruity all scored significantly lower for AI-generated content than human-written content, with knock-on effects on word-of-mouth and return intent.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Why does AI-written content often sound the same across different businesses?</p>
+    <p class="ob-faq-a">AI models default to a generic, competent-sounding tone unless explicitly told what a specific business sounds like. Two businesses giving the same tool the same vague instruction tend to produce near-identical content, which is exactly the sameness the research found customers respond to less favourably.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is consistent branding actually worth real money?</p>
+    <p class="ob-faq-a">Marq's State of Brand Consistency research links consistently presented branding across channels to a revenue increase of up to 33%, based on surveys of hundreds of brand management professionals.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What is the simplest fix for generic-sounding AI content?</p>
+    <p class="ob-faq-a">Feed the AI tool three to five real examples of writing the business is happy with before asking it to draft anything new, keep a short list of phrases used and avoided, and check every draft against one question: would a regular customer recognise this as specifically us.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>A small business's brand voice is often the main thing separating it from a larger, better-resourced competitor selling something similar, which makes the authenticity gap the research measured a direct commercial risk rather than a stylistic nitpick. Fixing it costs nothing beyond keeping a short reference document, and the revenue link to consistent branding suggests the payoff is real.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, gather three to five pieces of past marketing content the business is genuinely proud of and save them in one place. Before the next AI-assisted draft, paste those examples in as reference material first, then check the result against one question: would a regular customer recognise this as coming from us, specifically.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want help working out where AI could save you the most time?</p>
+  <a class="ob-cta-btn" href="https://calendar.app.google/UugK49VvNqpE7iJN8" target="_blank" rel="noopener noreferrer">Book a free call with otobrothers</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">See also: <a class="ob-link" href="#/articles/ai-marketing-content-use-cases-smb">practical AI marketing use cases for a small business</a> and <a class="ob-link" href="#/articles/ai-workflow-embed-existing-tools">embedding AI into tools you already use</a> and <a class="ob-link" href="#/articles/ai-prompt-description-skill-fluency-smb">the specific skill of describing a task clearly to AI</a> and <a class="ob-link" href="#/articles/ai-tool-category-map-smb">a map of AI tool categories for a small business</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.sciencedirect.com/science/article/abs/pii/S0278431925002415" target="_blank" rel="noopener noreferrer">Ali, Ali, Abdalla, Alotaibi, Beyond the hype: Evaluating the impact of generative AI on brand authenticity, image, and consumer behavior in the restaurant industry, International Journal of Hospitality Management (2025)</a>; <a href="https://www.marq.com/blog/brand-consistency-competitive-advantage/" target="_blank" rel="noopener noreferrer">Marq, State of Brand Consistency</a>; <a href="https://www.hubspot.com/state-of-marketing" target="_blank" rel="noopener noreferrer">HubSpot, 2026 State of Marketing Report</a>.</p>
