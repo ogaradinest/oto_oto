@@ -1,0 +1,181 @@
+<!--
+title: A working small business website, built by AI in 30 seconds
+tags: AI Implementation, AI Strategy
+date: 2026-11-27
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: 35% of UK sole traders have no website at all — Durable's AI builds one, complete with CRM and invoicing, from a business name and a short description, in about 30 seconds.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.3); color: #FF6B2C; font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">You've registered the company name, maybe even sorted a logo, and then you hit the website wall: three to six weeks and a few thousand pounds for an agency, or a lost weekend wrestling with a DIY builder that still looks like a DIY builder. So a lot of aspiring founders just don't bother yet. They launch on Instagram and a Linktree and quietly file 'proper website' under problems for later. Durable, an AI website builder built specifically for solo founders and small service businesses, is built to remove that excuse entirely — not by making the process cheaper, but by making it take about as long as making a coffee.</p>
+
+<div class="ob-callout">
+  <p>35% of UK sole traders currently have no business website at all. Durable's AI builds one — with a CRM and invoicing bundled in — from just a business name, type, and location, in around 30 seconds.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">35%</div>
+    <div class="ob-stat-label">of UK sole traders have no website at all, and 32% of UK businesses overall are in the same position, per the government's 2024 Business Data Survey</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">£2k-£6k</div>
+    <div class="ob-stat-label">typical cost of a professionally built small business website from a UK agency, before ongoing hosting and maintenance</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">30 seconds</div>
+    <div class="ob-stat-label">roughly how long Durable's AI takes to generate a working website from a business name, type, and location</div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">What Durable Actually Builds</h2>
+  <p class="ob-section-sub">More than a template with your logo dropped in</p>
+
+  <p class="ob-p">You give it a business name, the type of business, and a location, and it writes the copy, picks the images, and structures the pages itself. What sets it apart from older AI builders is what comes bundled in rather than bolted on afterwards: a basic CRM, invoicing, and analytics, aimed squarely at someone running the whole business solo.</p>
+
+  <p class="ob-p">Take a hypothetical case: Tom is about to start a mobile dog-grooming round in Milton Keynes. Before he's bought a single towel, he types his business name and postcode into Durable. Under a minute later he has a live site with a booking form, service pages, and a CRM already tracking the three people who've messaged asking about prices.</p>
+
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">Where It Fits Before You've Got Customers</h2>
+  <p class="ob-section-sub">Good for launch-day speed, not full flexibility</p>
+
+  <p class="ob-p">There's a genuine free plan that publishes a live site. A custom domain and the fuller feature set sit behind a paid tier, currently around $22 a month billed annually. The trade-off for the speed is rigidity: templates don't flex much, and e-commerce means product pages with Stripe checkout rather than a proper online shop. For a local service business, that's rarely a problem. For someone planning real online retail, it will be.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Live site in under a minute</span>
+    <span class="ob-badge">Built-in CRM &amp; invoicing</span>
+    <span class="ob-badge">SEO basics included</span>
+    <span class="ob-badge">Limited design flexibility</span>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">What It Doesn't Replace</h2>
+  <p class="ob-section-sub">The parts still worth doing yourself</p>
+
+  <p class="ob-p">AI-written copy is a fast first draft, not a finished voice — read the homepage and about page out loud before anyone else sees them, and rewrite anything that sounds like nobody you know. Durable also builds the site, not your legal footing: you still need to register the business properly and, for a professional address, buy your own domain rather than relying on a free subdomain long-term.</p>
+
+</div>
+
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is Durable actually free to try?</p>
+    <p class="ob-faq-a">Yes. The free plan publishes a live site; you only pay, from around $22 a month, once you want a custom domain and the fuller feature set.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Can I sell products through it?</p>
+    <p class="ob-faq-a">You can create product pages with Stripe checkout, but it isn't a full e-commerce platform — if you're planning a proper online shop, look at a dedicated tool instead.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I still need to register a domain and my business?</p>
+    <p class="ob-faq-a">Yes to both. Durable builds and hosts the site, but registering the company and buying your own domain name are still separate steps worth doing properly.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will the AI-written copy sound like me?</p>
+    <p class="ob-faq-a">Not at first. Treat the first draft as a fast starting point, then rewrite the homepage and about page in your own voice before sending the link to anyone.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>For a founder who hasn't made a sale yet, a missing website is a hidden tax on every other bit of marketing: a flyer, a networking chat, or a Google search that ends nowhere costs you the enquiry. Getting something live in the first week, even an imperfect AI-built version, means the rest of your launch effort actually has somewhere to land instead of pointing at a blank space.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, before spending anything on branding, go to Durable's free plan, type in your business name and a two-line description, and see what it builds in under a minute. Rewrite the homepage headline yourself, then decide whether the free tier is enough for launch or the site needs a custom domain.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more small business AI case studies like this one?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">See also: <a class="ob-link" href="#/articles/write-business-plan-with-ai">writing your business plan with AI first</a> and <a class="ob-link" href="#/articles/perplexity-ai-market-research-before-you-launch">validating the market before you build anything</a> and <a class="ob-link" href="#/articles/ai-mvp-development-smb">sizing a proper AI-powered MVP once you outgrow a template site</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://workplacejournal.co.uk/2025/09/a-third-of-uk-businesses-remain-offline-despite-digital-growth/" target="_blank" rel="noopener noreferrer">UK Government Business Data Survey 2024, via Workplace Journal</a>; <a href="https://dotitmedia.co.uk/average-cost-of-website-design-for-small-business-uk/" target="_blank" rel="noopener noreferrer">DotIt Media, Average Cost of Website Design for Small Business UK (2026)</a>; <a href="https://www.techradar.com/pro/software-services/durable" target="_blank" rel="noopener noreferrer">TechRadar Pro, Durable AI Website Builder Review 2026</a>.</p>
