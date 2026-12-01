@@ -1,0 +1,192 @@
+<!--
+title: Phishing got fluent: why spotting bad grammar won't save you
+tags: AI Technology, AI Governance
+date: 2026-11-22
+image: https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80
+excerpt: The advice to look for typos and bad grammar in scam emails no longer works. AI-written phishing is fluent and personalised, and AI-based detection is now the practical response.
+author: cristian
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.3); color: #FF6B2C; font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">The UK government's Cyber Security Breaches Survey found that 50% of small businesses, and 41% of micro businesses, identified a cyber breach or attack in the past year, with phishing cited as the root cause in 85% of cases. At the same time, a KnowBe4 analysis of phishing emails collected between September 2024 and February 2025 found that 82.6% now show signs of AI generation, a 53.5% increase on the previous six months. The old advice, look for spelling mistakes and stiff, robotic phrasing, was built for a threat that has largely stopped existing. AI does not misspell words or write awkward sentences. It writes exactly like the supplier, the bank, or the colleague it is pretending to be.</p>
+
+<div class="ob-callout">
+  <p>76.4% of phishing campaigns in the same KnowBe4 analysis used polymorphic AI, meaning the same attack is automatically rewritten slightly differently for every recipient, specifically to slip past filters trained to spot repeated, identical messages. A single well-written warning email to staff no longer covers what is actually arriving in the inbox.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">50% / 41%</div>
+    <div class="ob-stat-label">of UK small and micro businesses respectively identified a cyber breach or attack in the past year (gov.uk Cyber Security Breaches Survey)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">85%</div>
+    <div class="ob-stat-label">of breached UK businesses cite phishing as the root cause of the breach (gov.uk Cyber Security Breaches Survey, 2025/2026)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">82.6%</div>
+    <div class="ob-stat-label">of phishing emails analysed between September 2024 and February 2025 showed signs of AI generation, up 53.5% year on year (KnowBe4)</div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">Why 'look for typos' stopped being useful advice</h2>
+  <p class="ob-section-sub">AI-written scams read exactly like the real thing</p>
+
+  <p class="ob-p">Most staff training on phishing still centres on spotting bad grammar, generic greetings, and an odd tone. That training was built for a genuinely different threat. An AI-generated phishing email can be written in a specific person's usual style, reference a real ongoing project, and arrive at a plausible moment, because generating that level of personalisation now costs the attacker almost nothing. The scam does not look wrong anymore. It looks exactly like an email that person would actually send.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">No spelling errors to spot</span>
+    <span class="ob-badge">Personalised to the actual recipient</span>
+    <span class="ob-badge">Rewritten slightly for every target (polymorphic)</span>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">Fighting AI with AI: what detection tools actually changed</h2>
+  <p class="ob-section-sub">Behaviour patterns, not keywords</p>
+
+  <p class="ob-p">Modern AI-based email security does not rely on matching known bad phrases or sender addresses, the way older spam filters did. It learns the normal pattern of communication for a business, who usually emails whom, what a typical invoice or request looks like, and what times and formats are normal, then flags anything that deviates from that pattern, even if the wording itself looks completely legitimate. This is the same reason AI-generated phishing is dangerous and the same reason AI-based detection can still catch it: both are looking at pattern and behaviour rather than obvious mistakes.</p>
+
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">What a small business can actually do this month</h2>
+  <p class="ob-section-sub">Cheap, practical steps that do not require a security team</p>
+
+  <p class="ob-p">Most mainstream business email platforms, including Google Workspace and Microsoft 365, now include AI-based phishing detection as a standard or low-cost add-on feature, meaning most small businesses already have access to this without a new vendor contract. The step usually missing is switching it on and setting it to its stricter mode rather than the default. Separately, any request involving a payment, a change of bank details, or sensitive data should be verified through a second channel, a phone call or a message on a platform other than email, regardless of how convincing the email itself looks. That single habit defeats a well-written AI scam just as effectively as a badly written one.</p>
+
+  <div class="ob-barrier-grid">
+    <div class="ob-barrier-card">
+      <h4>Turn on strict filtering</h4>
+      <p>Most email platforms already include it, often switched off by default</p>
+    </div>
+    <div class="ob-barrier-card">
+      <h4>Verify via a second channel</h4>
+      <p>A phone call for anything involving money or sensitive data</p>
+    </div>
+    <div class="ob-barrier-card">
+      <h4>Retrain staff on behaviour, not spelling</h4>
+      <p>Unusual requests matter more than how well-written they are</p>
+    </div>
+  </div>
+</div>
+
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How common are cyber breaches at UK small businesses?</p>
+    <p class="ob-faq-a">The government's Cyber Security Breaches Survey found 50% of small businesses and 41% of micro businesses identified a breach or attack in the past year, with phishing cited as the cause in 85% of breached businesses.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Why is AI-generated phishing harder to spot than older scam emails?</p>
+    <p class="ob-faq-a">A KnowBe4 analysis found 82.6% of phishing emails now show signs of AI generation. These emails are fluent, personalised to the specific recipient, and free of the spelling and grammar mistakes staff have traditionally been trained to look for.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Does a small business need expensive new software to defend against AI phishing?</p>
+    <p class="ob-faq-a">Usually not. Most mainstream business email platforms, including Google Workspace and Microsoft 365, already include AI-based phishing detection, often switched off by default or set to a lenient mode. Turning it on and setting it to a stricter mode is typically the missing step.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What is polymorphic phishing and why does it matter?</p>
+    <p class="ob-faq-a">76.4% of phishing campaigns analysed by KnowBe4 used polymorphic AI, meaning the same attack is automatically reworded slightly for each recipient. This is specifically designed to evade filters trained to catch repeated, identical messages, making pattern-based AI detection more effective than keyword-based filtering.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>A small business rarely has a dedicated IT security team to catch what staff training misses, and the shift to fluent, personalised, AI-generated phishing removes the main defence most small businesses have relied on: staff spotting an obviously fake email. Turning on AI-based detection already included in most business email platforms, and requiring a second-channel check for anything involving money, closes most of that gap without new spend.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, check the security settings on your business email platform and confirm AI-based phishing detection is switched on and set to its strictest mode. Then write one rule for the whole team: any request to change payment details or move money gets a phone call to confirm, no exceptions, regardless of how legitimate the email looks.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want help working out where AI could save you the most time?</p>
+  <a class="ob-cta-btn" href="https://calendar.app.google/UugK49VvNqpE7iJN8" target="_blank" rel="noopener noreferrer">Book a free call with otobrothers</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">See also: <a class="ob-link" href="#/articles/ai-it-operations-smb-downtime-monitoring">AI for IT operations and downtime monitoring</a> and <a class="ob-link" href="#/articles/ai-data-governance-framework">a practical framework for AI data governance</a> and <a class="ob-link" href="#/articles/ai-usage-policy-staff-template">a staff-facing AI usage policy template</a> and <a class="ob-link" href="#/articles/ai-compliance-monitoring-small-business">AI-assisted compliance monitoring for a small business</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026" target="_blank" rel="noopener noreferrer">gov.uk, Cyber Security Breaches Survey 2025/2026</a>; <a href="https://www.securitymagazine.com/articles/101490-82-of-all-phishing-emails-utilized-ai" target="_blank" rel="noopener noreferrer">KnowBe4, Phishing Threat Trends 2025 Report (via Security Magazine)</a>.</p>
