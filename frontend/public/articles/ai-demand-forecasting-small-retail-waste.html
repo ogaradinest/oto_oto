@@ -1,0 +1,175 @@
+<!--
+title: The forecasting fix cutting stockouts for small retailers
+tags: AI Implementation
+date: 2026-11-27
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: McKinsey found AI-driven forecasting can cut lost sales from stockouts by up to 65% — and small retailers are now getting the same tools built into the till system they already use.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.3); color: #FF6B2C; font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">If you run a café or a small shop, you know the ordering headache. Too much of something and it's dead stock or a trip to the bin. Too little and you're apologising to a regular who just wanted their usual. Most owners still make that call on gut feel and a spreadsheet. AI demand forecasting swaps the guesswork for a system that's actually studied your sales history — and it's stopped being a big-retailer-only tool.</p>
+
+<div class="ob-callout">
+  <p>AI-driven forecasting can cut forecast errors by 20 to 50% and reduce lost sales from stockouts by up to 65%, according to McKinsey — and small retailers are now getting the same tools built into the till systems they already use.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">70%</div>
+    <div class="ob-stat-label">of large organisations are predicted to adopt AI-based supply chain forecasting by 2030, per Gartner research published in September 2025</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">65%</div>
+    <div class="ob-stat-label">the top-end cut in lost sales from stockouts that McKinsey found from AI-driven forecasting, alongside 20-50% fewer forecast errors</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">12%</div>
+    <div class="ob-stat-label">of all UK food waste comes from hospitality and food service, largely down to over-ordering rather than what's left on customers' plates (WRAP data)</div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">The real cost of ordering by gut feel</h2>
+  <p class="ob-section-sub">Small business stock decisions are still mostly guesswork</p>
+
+  <p class="ob-p">Most small shops and hospitality businesses set stock levels the way they always have: check what sold last week, add a buffer for safety, and hope the weather doesn't do anything strange. It's manageable until it isn't — a heatwave nobody planned for, a viral moment for a competitor down the road, or just a slow creep of waste that never quite gets tracked.</p>
+
+  <p class="ob-p">Nationally, hospitality and food service alone account for around 12% of all UK food waste, much of it down to over-ordering rather than what's actually left on customers' plates, according to WRAP data. For a small business, that's not an abstract statistic — it's the fresh produce composted on a Sunday night, and the best-selling item that quietly sells out by lunchtime most Fridays because nobody spotted the pattern until it had already cost a dozen lost sales.</p>
+
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">What changes when AI does the forecasting</h2>
+  <p class="ob-section-sub">A concrete example: getting Friday's order right</p>
+
+  <p class="ob-p">AI forecasting features are increasingly built directly into the point-of-sale and e-commerce platforms small businesses already run. They look at sales by day, hour, and item, then factor in seasonality, local events, and weather to predict what's actually needed — the same underlying approach Gartner expects 70% of large organisations to be running by 2030, now filtering down into small business software.</p>
+
+  <p class="ob-p">Picture a fictional 18-seat café in a UK market town. Before AI-assisted ordering, the owner was binning around £180 of fresh stock a week and running out of the best-selling sandwich most Fridays. After switching on the forecasting feature already sitting in their till software, weekly waste dropped to roughly £70, and Friday stockouts nearly disappeared — the system had spotted the Friday spike months before the owner consciously had.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Sales history</span>
+    <span class="ob-badge">Seasonality</span>
+    <span class="ob-badge">Local events</span>
+    <span class="ob-badge">Weather data</span>
+  </div>
+</div>
+
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I need a big tech budget for AI demand forecasting?</p>
+    <p class="ob-faq-a">No. Most small business POS and e-commerce platforms already include forecasting or reorder-suggestion features in existing plans, or as a low-cost add-on — you're rarely buying standalone enterprise software.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How much sales history does it need before it's useful?</p>
+    <p class="ob-faq-a">Most tools give usable predictions after 8-12 weeks of sales data, and get noticeably sharper once they've seen a full seasonal cycle, around a year.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will it replace my own judgement about stock?</p>
+    <p class="ob-faq-a">No — treat it as a second opinion. You still know about Saturday's wedding fair or the new competitor down the road; the AI catches the patterns you don't consciously track.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What should I track first to know if it's working?</p>
+    <p class="ob-faq-a">Weekly waste value and stockouts on your top five sellers. Both should move within a month if the tool suits your business.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>Inventory waste and stockouts hit a small business harder than a supermarket chain — there's no head office absorbing the loss, and one bad Friday can be the difference between a good week and a break-even one. AI forecasting has moved from enterprise-only software to a feature already sitting inside the till systems most small UK businesses use, so trying it is now a settings toggle, not a procurement process.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, open your POS or e-commerce dashboard and check whether a forecasting or reorder-suggestion feature is already there, switched off. If it isn't, log waste and stockouts on your top five products for two weeks — that baseline is what tells you whether any tool you try afterwards is actually working.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more small business AI case studies like this one?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">See also: <a class="ob-link" href="#/articles/ai-retail-ecommerce-cart-recovery-personalization">how AI is already personalising the UK retail checkout</a> and <a class="ob-link" href="#/articles/ai-supply-chain-procurement-smb">AI tools reshaping small business procurement</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.impactanalytics.ai/blog/ai-demand-forecasting-software-retailers" target="_blank" rel="noopener noreferrer">Gartner (September 2025), cited via Impact Analytics — AI Demand Forecasting Software for Retailers 2026</a>; <a href="https://www.mckinsey.com/capabilities/operations/our-insights/ai-driven-operations-forecasting-in-data-light-environments" target="_blank" rel="noopener noreferrer">McKinsey &amp; Company, AI-driven operations forecasting in data-light environments</a>; <a href="https://www.foodhygienecertificate.co.uk/blog/food-waste-statistics-uk" target="_blank" rel="noopener noreferrer">WRAP data, cited via Food Hygiene Certificate — Food Waste Statistics in the UK 2026</a>.</p>
