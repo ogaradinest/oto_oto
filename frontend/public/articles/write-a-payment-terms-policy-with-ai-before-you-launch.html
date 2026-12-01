@@ -1,0 +1,158 @@
+<!--
+title: Get paid on time: draft your payment terms with AI first
+tags: AI Strategy, AI Implementation
+date: 2026-12-01
+image: https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80
+excerpt: Late payments cost the UK economy £11 billion a year and close 38 businesses a day — here's how to write a payment terms policy with AI before you're the next statistic.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+  }
+</style>
+
+<p class="ob-lead">Here's a conversation nobody has before they launch: what happens when a customer just doesn't pay. You're too busy picking a logo and writing your pitch to think about it. Then six months in, someone sits on your invoice for 70 days, you don't have a leg to stand on because you never actually agreed terms, and suddenly you're the one financing their cash flow for free. A payment terms policy sounds like boring admin. It's actually one of the cheapest insurance policies you'll ever write, and AI can draft you a solid first version in about twenty minutes.</p>
+
+<div class="ob-callout">
+  <p>Late payments cost the UK economy £11 billion a year and shut 38 businesses a day, most of them never had clear terms in writing.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">£11bn</div>
+    <div class="ob-stat-label">what late payments cost the UK economy every year, per government and Small Business Commissioner research</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">38</div>
+    <div class="ob-stat-label">small businesses that close every single day in the UK because they weren't paid on time</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">8.3 days</div>
+    <div class="ob-stat-label">how far beyond agreed terms the average UK invoice was paid in the June 2026 quarter (Xero Small Business Insights)</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1: WHAT GOES IN A PAYMENT TERMS POLICY ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What actually goes in a payment terms policy</h2>
+  <p class="ob-section-sub">It's shorter than you think</p>
+
+  <p class="ob-p">A payment terms policy isn't a legal contract, it's the plain-English document that sits behind your invoices and quotes, so every customer knows the rules before they sign anything. At minimum it should cover: when payment is due (30 days from invoice is the UK norm), accepted payment methods, what happens if a customer misses the deadline, any deposit or milestone structure for bigger jobs, and your right to charge statutory interest on overdue commercial debts, 8% plus the Bank of England base rate, which you're entitled to under UK law whether you mention it in your contract or not.</p>
+  <p class="ob-p">Feed ChatGPT or Claude a short brief: your business type, typical job size, whether you invoice upfront or on completion, and how strict you want to be with new customers versus loyal ones. Ask it to draft the policy in plain English, flag anything that needs a solicitor's eye, and keep it under one page, nobody reads a five-page payment policy, and a document nobody reads doesn't protect you. A local plumbing firm used this exact approach: a ten-minute brief to AI, a quick read-through, and they had payment terms attached to every quote within the hour, instead of the vague "pay when you can" understanding they'd been running on.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Payment due date</span>
+    <span class="ob-badge">Accepted methods</span>
+    <span class="ob-badge">Late fee & interest</span>
+    <span class="ob-badge">Deposit structure</span>
+    <span class="ob-badge">Escalation steps</span>
+  </div>
+</div>
+
+<!-- ─── SECTION 2: ESCALATION LADDER ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Don't skip the escalation ladder</h2>
+  <p class="ob-section-sub">What happens at day 7, day 30, and day 60</p>
+
+  <p class="ob-p">The part founders skip is exactly the part that matters most: what you actually do when someone's late. Ask AI to draft a simple escalation sequence, a friendly reminder a few days before the due date, a firmer note the day it's missed, a formal notice with the statutory interest calculation at 14 days, and a clear statement of what happens next (debt recovery, pausing further work, or a small claims route) if it drags past 30. Having this written down before you need it means you're not improvising an awkward email while you're annoyed and unpaid.</p>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I legally need a payment terms policy before I start trading?</p>
+    <p class="ob-faq-a">No, it's not a legal requirement, but without one you're relying on informal understanding, which is exactly what falls apart when a customer disputes an invoice. A written policy costs nothing to produce and gives you something concrete to point back to.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Can I really charge interest on a late payment even if my contract doesn't mention it?</p>
+    <p class="ob-faq-a">Yes. Under the Late Payment of Commercial Debts Act, UK businesses can charge statutory interest of 8% above the Bank of England base rate on overdue B2B invoices, plus a fixed compensation fee, regardless of what your contract says.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Should my payment terms be the same for every customer?</p>
+    <p class="ob-faq-a">Not necessarily. Many businesses use shorter terms or upfront deposits for new or unproven customers and extend more flexibility once a track record is established, just write that tiering into the policy so it's consistent, not ad hoc.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will an AI-drafted policy hold up if a dispute goes to court?</p>
+    <p class="ob-faq-a">Treat the AI draft as your first version, not your final one. It gets you 90% of the way for free; a quick review by an accountant or solicitor before you start using it is still worth the small cost, especially for anything involving large contracts.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>For a small business, a single large unpaid invoice isn't an accounting footnote, it's a cash flow emergency that can delay payroll, stock orders, or your own supplier payments. Big companies have credit control departments; most small firms have an owner hoping people pay on time. A written payment terms policy shifts that from hope to a system, and it costs nothing but the twenty minutes it takes to draft one with AI.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, open ChatGPT or Claude and ask it to draft a one-page payment terms policy for your business type, including a late-payment escalation sequence, then attach it to every quote and invoice you send from now on.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more tips like this before you launch?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Once your terms are written down, <a class="ob-link" href="#/articles/automated-invoice-chasing-get-paid-weeks-earlier">pair them with automated invoice chasing</a> so the follow-up happens without you lifting a finger, and when you're ready to cover the rest of the small print, <a class="ob-link" href="#/articles/write-terms-and-conditions-with-ai-before-you-launch">write your full terms and conditions with AI</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.gov.uk/government/news/time-to-pay-up-government-unveils-toughest-crackdown-on-late-payments-in-over-25-years" target="_blank" rel="noopener noreferrer">GOV.UK / Department for Business and Trade, Time to Pay Up: toughest crackdown on late payments in over 25 years</a>; <a href="https://www.xero.com/uk/guides/uk-smb-payment-speed-trends/" target="_blank" rel="noopener noreferrer">Xero Small Business Insights, UK SMB Payment Speed Trends in 2026</a>.</p>
