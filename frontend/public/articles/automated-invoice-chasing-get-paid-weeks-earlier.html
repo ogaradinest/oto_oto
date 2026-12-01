@@ -1,0 +1,167 @@
+<!--
+title: The AI that chases your unpaid invoices so you don't have to
+tags: AI Implementation
+date: 2026-11-25
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: The average UK small business is sitting on around £22,000 of overdue invoices — here's what happened when one small firm let AI do the chasing.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.3); color: #FF6B2C; font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">You know the drill. It's Friday afternoon, the work went out weeks ago, and you're writing yet another 'just following up on invoice #1042' email — trying to sound firm but not so firm that you lose the client. Chasing money you've already earned is one of the most draining jobs in a small business, and it's exactly the kind of repetitive, rules-based work AI handles well. Here's a realistic before-and-after of what that looks like.</p>
+
+<div class="ob-callout">
+  <p>Roughly half of all invoices issued by UK small businesses are paid late — and the average small firm is owed about £22,000 at any one time.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">£22,000</div>
+    <div class="ob-stat-label">average overdue invoice balance a UK small business carries at any one time (Market Invoice, 2026)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">~50%</div>
+    <div class="ob-stat-label">share of small business invoices paid after their due date, per Xero Small Business Insights</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">16+ days</div>
+    <div class="ob-stat-label">how much sooner businesses using automated chasing report getting paid (Chaser)</div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">Before: the owner is the credit control department</h2>
+  <p class="ob-section-sub">One illustrative firm, and a very familiar Friday routine</p>
+
+  <p class="ob-p">Picture a small design-and-print studio — eight people, around £450,000 turnover, invoicing 40-odd clients a month. This is an illustrative scenario, not a real client, but the numbers are typical. The owner spent three to four hours a week checking the aged debtors report, cross-referencing the bank, and writing chase emails by hand. Awkward ones got postponed, so some invoices sat for weeks before anyone followed up. Debtor days hovered around 58, meaning nearly two months of work was permanently unpaid — and twice a year the firm dipped into its overdraft to cover payroll while waiting. That pattern is common: the FSB found 37% of small firms have hit cash flow difficulties because of late payments.</p>
+
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">After: the reminders send themselves</h2>
+  <p class="ob-section-sub">Same clients, same invoices, different system</p>
+
+  <p class="ob-p">The fix wasn't exotic. The firm connected an AI-assisted credit control tool (Chaser, in this scenario — similar tools exist) to the Xero account it already had. Every invoice now triggers a polite reminder schedule: a friendly nudge before the due date, a firmer note at seven days overdue, an escalation flagged to the owner at twenty-one. Emails go out from the owner's own address, in the firm's own tone, and stop automatically the moment payment lands and reconciles.</p>
+
+  <p class="ob-p">Three months in, debtor days had dropped from 58 to the low 30s — in line with vendor-reported results of getting paid 16+ days sooner. The owner's chasing time fell from hours to about thirty minutes a week, reviewing only the genuinely stuck accounts. Nobody complained about the reminders; most clients simply paid because they were asked promptly and consistently. The awkwardness the owner had been absorbing personally turned out to be the main thing the software removed.</p>
+
+</div>
+
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will automated reminders annoy my clients?</p>
+    <p class="ob-faq-a">Rarely. Reminders go out in your name and your tone, on a schedule you control. Most late payers are disorganised rather than difficult — a prompt, consistent nudge is usually all they need.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I need to change my accounting software?</p>
+    <p class="ob-faq-a">No. Tools like Chaser plug into Xero, QuickBooks or Sage and read invoice data directly. Setup is typically an afternoon, not a project.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What does this kind of tool cost?</p>
+    <p class="ob-faq-a">Entry plans generally start around £30–£50 a month. Against a five-figure overdue balance and hours of owner time each week, the maths usually works quickly.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Where does the AI actually come in?</p>
+    <p class="ob-faq-a">Beyond scheduling, newer tools score which customers are likely to pay late, suggest the best time and tone for reminders, and draft escalation emails for you to approve.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>Late payment hits small businesses hardest because there's no finance team to absorb it — chasing falls on the owner, and it competes with billable work. With around half of small business invoices paid late and roughly £22,000 typically outstanding, faster collection is often the cheapest working capital a small firm can find. Unlike a loan or overdraft, it costs a modest subscription and gives back owner hours every week.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, pull your aged debtors report and total everything more than 14 days overdue. If that number makes you wince, book a free trial of a credit control tool that connects to your existing accounting software and switch on automated reminders for your five slowest payers.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more small business AI case studies like this one?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">See also: <a class="ob-link" href="#/articles/ai-finance-cash-flow-forecasting-smb">AI cash flow forecasting for small businesses</a> and <a class="ob-link" href="#/articles/ai-accounts-payable-smb-roi">where AI pays off in accounts payable</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://marketinvoice.co.uk/stats/uk-late-payment-statistics-2026/" target="_blank" rel="noopener noreferrer">Market Invoice — UK Late Payment Statistics 2026</a>; <a href="https://blog.xero.com/data-insights/small-business-insights-data-late-payment-results/" target="_blank" rel="noopener noreferrer">Xero Small Business Insights — late payment data</a>; <a href="https://www.fsb.org.uk/resources/article/late-payments-and-payment-methods-in-small-businesses-MCG3GFLR7YJFFV7EZM7C3XPPYYXM" target="_blank" rel="noopener noreferrer">FSB — Late payments and payment methods in small businesses</a>; <a href="https://www.chaserhq.com/" target="_blank" rel="noopener noreferrer">Chaser — accounts receivable automation</a>.</p>
