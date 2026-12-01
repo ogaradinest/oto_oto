@@ -1,0 +1,222 @@
+<!--
+title: What an AI agent really costs to build in 2026
+tags: AI Implementation, AI Technology
+date: 2026-11-24
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: Some vendor guides advertise a basic AI agent for $10,000 to $12,000. Priced against real 2026 UK contractor day rates and what a build actually requires, that number does not survive the maths.
+author: cristian
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.3); color: #FF6B2C; font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">Ask three AI development shops what an AI agent costs and you will get three different numbers, and a few of the numbers circulating online are simply wrong. Several widely shared vendor pricing guides advertise a basic AI agent build for $10,000 to $12,000, roughly £8,000 to £9,500. Priced against real 2026 UK contractor day rates and what a working agent build actually requires, discovery, prompt and logic design, at least one integration, testing, and handover, that number does not hold up.</p>
+
+<div class="ob-callout">
+  <p>A genuinely deployed reactive agent needs roughly 15 to 25 days of a developer's time. At the UK's real 2026 day rate for a mid-level AI or machine learning contractor, £500 to £700, that alone is £7,500 to £17,500 in raw labour, before any agency adds project management, testing, or overhead. A $10,000 to $12,000 headline price only works if the integration and testing work barely exists.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">£18k-£40k</div>
+    <div class="ob-stat-label">realistic UK cost for a single-purpose reactive agent, calculated from real 2026 contractor day rates rather than a vendor blog's headline number</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">£500-£700</div>
+    <div class="ob-stat-label">typical UK day rate for a mid-level AI or machine learning contractor in 2026</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">2x-2.5x</div>
+    <div class="ob-stat-label">standard markup agencies apply to raw contractor time to cover project management, quality assurance, and business overhead</div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">Why the low-end number falls apart</h2>
+  <p class="ob-section-sub">The maths a $10,000-$12,000 quote tends to skip</p>
+
+  <p class="ob-p">A genuinely deployed reactive agent, even a simple one, needs roughly 15 to 25 days of a developer's time across discovery, conversation and logic design, one integration with an existing system, testing, and deployment. In the UK, a mid-level AI or machine learning contractor charges £500 to £700 a day in 2026, with senior specialists running higher. That raw labour cost alone lands at £7,500 to £17,500, before any agency adds project management, quality assurance, or the overhead every agency carries.</p>
+
+  <p class="ob-p">Independent cost analyses of AI agent projects consistently find that integration with an existing CRM, booking system, or internal database is underestimated by 30 to 50%. That is exactly the part of the job a headline number tends to leave out, and it is the single biggest reason a $10,000 to $12,000 quote and the final invoice end up so far apart.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Real build: 15-25 developer days minimum</span>
+    <span class="ob-badge">UK contractor rate: £500-£700 a day</span>
+    <span class="ob-badge">Integration routinely underestimated by 30-50%</span>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">The four tiers, recalculated</h2>
+  <p class="ob-section-sub">What each level actually costs once integration and testing are priced in</p>
+
+  <p class="ob-p">Reactive agents sit at the simple end: chatbots, FAQ assistants, and rule-based responders that follow a fixed script. Priced against real UK day rates, these run £18,000 to £40,000 and take four to eight weeks.</p>
+
+  <p class="ob-p">Intermediate agents add short-term memory, multi-step workflows, and connections to a handful of business tools. Expect £40,000 to £85,000 and three to five months, mostly because integration work, not the AI itself, tends to dominate the timeline.</p>
+
+  <p class="ob-p">Advanced agents bring planning logic and genuine decision-making: the agent chooses which tool to use and in what order, rather than following a fixed script. These land around £85,000 to £180,000 over four to seven months.</p>
+
+  <p class="ob-p">Enterprise agents, involving multiple coordinated agents and integration with legacy systems, routinely run £180,000 to £450,000 or more, with builds stretching six to twelve months.</p>
+
+  <div class="ob-barrier-grid">
+    <div class="ob-barrier-card">
+      <h4>Reactive</h4>
+      <p>£18k-£40k, 4-8 weeks</p>
+    </div>
+    <div class="ob-barrier-card">
+      <h4>Intermediate</h4>
+      <p>£40k-£85k, 3-5 months</p>
+    </div>
+    <div class="ob-barrier-card">
+      <h4>Advanced</h4>
+      <p>£85k-£180k, 4-7 months</p>
+    </div>
+    <div class="ob-barrier-card">
+      <h4>Enterprise</h4>
+      <p>£180k-£450k+, 6-12 months</p>
+    </div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">Where these numbers actually come from</h2>
+  <p class="ob-section-sub">Real day rates, not a marketing headline</p>
+
+  <p class="ob-p">UK contractor day rate data puts mid-level AI and machine learning engineers at £500 to £700 a day in 2026, senior engineers at £650 to £850, and lead or GenAI specialists above £800, often exceeding £1,000 in London. Standard agency pricing practice, the same cost-plus formula used across the software industry and not specific to AI, applies a 2x to 2.5x markup on raw contractor time to cover project management, quality assurance, and business overhead.</p>
+
+  <p class="ob-p">Run the reactive tier through that formula: 15 to 25 days at £500 to £700 a day gives £7,500 to £17,500 in raw time, and a 2x to 2.5x markup brings the real client-facing price to roughly £18,000 to £40,000. That is what a genuine build costs, not the figure a vendor blog uses to get a click.</p>
+
+  <div class="ob-compare-grid">
+    <div class="ob-compare-card">
+      <div class="ob-compare-label">At a glance</div>
+      <div class="ob-compare-row"><span class="ob-compare-name">Raw contractor time (reactive tier)</span><span class="ob-compare-num">£7.5k-£17.5k</span></div>
+      <div class="ob-compare-row"><span class="ob-compare-name">After standard 2x-2.5x agency markup</span><span class="ob-compare-num">£18k-£40k</span></div>
+      <div class="ob-compare-row"><span class="ob-compare-name">Some vendor blogs advertise</span><span class="ob-compare-num">$10k-$12k</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">How to scope this without overpaying</h2>
+  <p class="ob-section-sub">Three questions to ask before you get a quote</p>
+
+  <p class="ob-p">Ask exactly which systems the agent needs to read from and write to, since that list determines which tier the project actually falls into. Ask what happens to the quote if one of those integrations turns out to be harder than expected, since that is the most common source of scope creep. And ask for the maintenance estimate in writing, not just the build cost, since annual maintenance typically runs 15 to 25% of the original build price and is what actually determines your first-year total.</p>
+
+</div>
+
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Can an AI agent really be built for $10,000 to $12,000?</p>
+    <p class="ob-faq-a">Not a working one. That figure only holds if you assume close to zero integration work and a developer rate no serious UK or US contractor charges for production AI work in 2026. Once you price in a realistic 15 to 25 days of work at real contractor day rates, the honest number for even a simple reactive agent is £18,000 to £40,000.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Why do AI agent quotes vary so much between vendors?</p>
+    <p class="ob-faq-a">Partly because they are scoping different tiers under the same word, agent, and partly because some published pricing guides simply understate the real labour cost. A rule-based chatbot and a multi-agent system with legacy integration are both called agents, but they differ in cost by a factor of ten or more.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What's the single biggest driver of cost overruns?</p>
+    <p class="ob-faq-a">Integration with existing systems. Independent cost analyses find integration work is underestimated by 30 to 50% on average, which is exactly the gap between a headline quote and the final invoice.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Does the £18k-£40k reactive tier include ongoing costs?</p>
+    <p class="ob-faq-a">No. Treat build cost and annual maintenance, roughly 15 to 25% of the build price, as two separate line items when budgeting, not one number.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>Most published cost guides for AI agents either target enterprise budgets or understate the real labour behind a working build, which leaves small business owners with numbers that do not match reality either way. Knowing the real UK day-rate maths behind the £18,000 to £40,000 reactive tier means you can ask a vendor exactly how they arrived at their number, instead of taking a headline figure on faith.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>Before requesting a quote, write down every existing system the agent would need to connect to, your CRM, your invoicing tool, your inbox, and ask any vendor to price against real UK contractor day rates rather than a flat headline number. If a quote comes in well under £18,000 for a genuine reactive build, ask directly what integration and testing work has been left out.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want help working out where AI could save you the most time?</p>
+  <a class="ob-cta-btn" href="https://calendar.app.google/UugK49VvNqpE7iJN8" target="_blank" rel="noopener noreferrer">Book a free call with otobrothers</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">See also: <a class="ob-link" href="#/articles/ai-implementation-checklist">the AI implementation checklist</a> and <a class="ob-link" href="#/articles/ai-consultancy-first-90-days">what an AI consultancy should actually do in the first 90 days</a> and <a class="ob-link" href="#/articles/ai-strategy-failure-points">why most AI strategies fail before they start</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://machinelearningjobs.co.uk/career-advice/machine-learning-jobs-uk-2026-contractor-day-rates-ir35" target="_blank" rel="noopener noreferrer">Machine Learning Jobs, Machine Learning Jobs in the UK (2026): Contractor Day Rates, IR35 &amp; Where Contract Demand Is</a>; <a href="https://www.itjobswatch.co.uk/contracts/uk/artificial%20intelligence%20software%20developer.do" target="_blank" rel="noopener noreferrer">IT Jobs Watch, UK Contract IT Job Market Data 2026</a>; <a href="https://www.teamcamp.app/blogs/agency-pricing-guide" target="_blank" rel="noopener noreferrer">Teamcamp, Agency Pricing Guide: How to Price Your Services</a>.</p>
