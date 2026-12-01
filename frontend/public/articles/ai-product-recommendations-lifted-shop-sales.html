@@ -1,0 +1,155 @@
+<!--
+title: How one shop let AI recommend its way to bigger baskets
+tags: AI for Marketing & Sales, AI Implementation
+date: 2026-11-21
+image: https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80
+excerpt: Product recommendations already drive up to 31% of ecommerce revenue industry-wide, and one small homeware shop saw its average order value climb by roughly a third within eight weeks of switching from a static suggestion box to an AI recommendation engine.
+author: dan
+-->
+
+<style>
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.25rem 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.2); color: #FF6B2C; border-radius: 20px; padding: 0.5rem 1rem; font-size: 0.85rem; font-weight: 700; }
+
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">If you run a small online shop, you've probably got a 'customers also bought' box sitting under every product, the kind you set up once and never touched again. It shows the same three items to everyone, whether they're browsing candles or garden furniture, and most shoppers scroll straight past it. That's not a design flaw. It's a recommendation that isn't actually personal, and it's quietly leaving money on the table every single day.</p>
+
+<div class="ob-callout">
+  <p>Product recommendations already account for up to 31% of ecommerce revenue industry-wide, and most small shops are nowhere near capturing their share because their suggestions never change.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">31%</div>
+    <div class="ob-stat-label">of ecommerce site revenue on average comes from on-site product recommendations (Barilliance Research, Personalized Product Recommendations Stats)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">5-15%</div>
+    <div class="ob-stat-label">revenue increase typically seen by retailers who get personalization right, compared with those who don't (McKinsey & Company, The Future of Personalization)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">288%</div>
+    <div class="ob-stat-label">higher conversion rate among shoppers who engage with just one personalized recommendation, versus those who ignore it entirely (Barilliance Research)</div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">The Static 'You Might Also Like' Problem</h2>
+  <p class="ob-section-sub">Why a hand-picked suggestion box quietly costs you sales</p>
+  <p class="ob-p">Take a small homeware and gift shop in Leeds, four staff, doing around £42,000 a month online. The site had a 'customers also bought' section on every product page, built by a freelance developer two years earlier and never revisited since. It showed the same handful of bestsellers to every visitor, whether they'd landed on a £15 candle or a £180 armchair.</p>
+  <p class="ob-p">Average order value had been stuck at around £38 for over a year. The owner had assumed that was just the ceiling for the kind of products they sold. Almost nobody was adding a second item to their basket, because nothing on the page was actually relevant to what they'd just picked up.</p>
+  <p class="ob-p">The real cost never showed up in any single report. It was the gap between what the shop could have sold and what it actually did, repeated across thousands of visits a month.</p>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">What Changed Once Recommendations Got Personal</h2>
+  <p class="ob-section-sub">An AI recommendation engine, not a bigger product range</p>
+  <p class="ob-p">The owner added an AI-powered recommendation plugin to the store instead of redesigning it. It reads what each shopper is browsing and their past orders, then builds a different set of suggestions for every single visitor in real time, rather than showing one fixed list to everyone who lands on the page.</p>
+  <p class="ob-p">Within eight weeks, average order value had climbed from £38 to around £51, a jump of roughly a third, with no change to pricing, the product range, or the marketing budget. The only thing that changed was that the 'you might also like' box finally matched what the customer was actually holding.</p>
+  <div class="ob-badge-row">
+    <span class="ob-badge">AOV up from £38 to about £51</span>
+    <span class="ob-badge">No new products or ad spend</span>
+    <span class="ob-badge">Suggestions rebuild for every visitor</span>
+  </div>
+</div>
+
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I need to rebuild my website to add this?</p>
+    <p class="ob-faq-a">No. Most AI recommendation tools are a plugin or app that sits on top of your existing store, usually Shopify, WooCommerce, or similar, and it starts working within a day or two of install.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is this only worth it for shops with huge catalogues?</p>
+    <p class="ob-faq-a">No. Even a shop with a few dozen products benefits, because the engine personalizes based on visitor behaviour, not by sorting through thousands of items. The gain comes from relevance, not catalogue size.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will it recommend the wrong things while it's learning?</p>
+    <p class="ob-faq-a">Briefly, yes. Most tools need one to two weeks of visitor data before suggestions sharpen up. Starting with your bestsellers as a fallback during that window keeps things sensible.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What does an AI recommendation tool cost for a small shop?</p>
+    <p class="ob-faq-a">Most entry-level plans for small stores run somewhere between £20 and £80 a month, which is usually covered by the AOV lift within the first month or two.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>A small shop doesn't have a data team working out which products pair well together, and the owner rarely has time to update suggestions by hand every time stock changes. An AI recommendation engine does that matching automatically, in the background, for every visitor, which is exactly the kind of repetitive, detail-heavy work a lean team can't keep up with manually but a machine never gets tired of.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, check what your own 'customers also bought' section is actually showing on your three best-selling product pages. If it's the same static list you set up months ago, that's the clearest sign it's time to trial an AI recommendation plugin for a month and track the change in average order value before deciding whether to keep it.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want help with this for your business?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">For more on this, see <a class="ob-link" href="#/articles/ai-product-descriptions-halved-shop-listing-time">how another small shop used AI to speed up its own product pages</a>, and <a class="ob-link" href="#/articles/ai-fraud-detection-online-shop-chargebacks">a different AI tool that protected another small shop's revenue</a>.</p>
+<p class="ob-sources">Sources: <a href="https://www.barilliance.com/personalized-product-recommendations-stats/" target="_blank" rel="noopener noreferrer">Barilliance: Personalized Product Recommendations Stats & Tactics for Profits</a>; <a href="https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/the-future-of-personalization-and-how-to-get-ready-for-it" target="_blank" rel="noopener noreferrer">McKinsey & Company: The Future of Personalization, and How to Get Ready for It</a>.</p>
