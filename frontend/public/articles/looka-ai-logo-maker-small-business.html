@@ -1,0 +1,175 @@
+<!--
+title: A professional logo in a minute, drafted entirely by AI
+tags: AI for Marketing & Sales, AI Implementation
+date: 2026-11-29
+image: https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80
+excerpt: 53.9% of small business owners have a total logo budget of $1-$100 — Looka's AI generates 40-60 professional logo concepts in under a minute for as little as $20.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.3); color: #FF6B2C; font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">You've picked the business name, maybe even registered it, and now you're staring at a blank Canva page trying to design a logo. A 'real' one from a freelance designer runs £500 upwards and a couple of weeks of revisions — money and time most people don't have before their first sale. AI logo tools like Looka close exactly that gap: type in a name and an industry, and in about a minute you've got dozens of professional-looking marks to choose from.</p>
+
+<div class="ob-callout">
+  <p>53.9% of small business owners have a total logo budget of just $1 to $100 — Looka's basic AI-generated logo costs $20 and takes under a minute to produce.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">53.9%</div>
+    <div class="ob-stat-label">of small business owners have a total logo budget of just $1-$100, well below typical freelance design rates</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">£500-£1,000</div>
+    <div class="ob-stat-label">what a UK freelance designer typically charges for a logo, often for just one or two initial concepts</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">40-60</div>
+    <div class="ob-stat-label">logo concepts Looka's AI generates in under a minute from a business name and a few style preferences</div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">What Looka Actually Gives You</h2>
+  <p class="ob-section-sub">More than a single image file</p>
+
+  <p class="ob-p">You answer a few quick questions — business name, industry, and a handful of styles you like — and the AI produces dozens of logo concepts built from real design principles, not random shapes. Pick one, tweak the colours and layout in the visual editor, and for $20 you get a usable PNG; $65 unlocks the vector files and full commercial ownership you'll need for print and merchandise.</p>
+
+  <p class="ob-p">Picture a hypothetical case: Priya is three weeks from opening a mobile pet-grooming business in Milton Keynes, with no design budget and no time to brief a freelancer. She spends twenty minutes in Looka, shortlists a mark she likes, adjusts the shade of blue, and has a logo, business card template, and Instagram kit ready before her website even launches.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Name + industry input</span>
+    <span class="ob-badge">40-60 AI concepts in ~60 seconds</span>
+    <span class="ob-badge">$20 basic download</span>
+    <span class="ob-badge">$65 for vector + full rights</span>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">Where the AI Version Falls Short</h2>
+  <p class="ob-section-sub">Fine for launch day, not necessarily forever</p>
+
+  <p class="ob-p">An AI logo is built from patterns it's seen thousands of times before, so don't be shocked if a competitor's mark looks a little familiar — run a quick reverse image search before you commit, and check the name isn't already trademarked. It also won't ask why you're launching this business the way a good designer would; it optimises for 'looks professional fast', not for telling your specific story.</p>
+
+  <p class="ob-p">Treat it as your launch-day brand, not your five-year brand. Plenty of businesses graduate to a proper designer once there's revenue to justify the spend — the AI version just gets you trading and looking credible in the meantime.</p>
+
+</div>
+
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is an AI-generated logo actually mine to use commercially?</p>
+    <p class="ob-faq-a">Yes, once you buy it — Looka's paid packages include full copyright transfer. Free preview logos are for browsing only, not for use.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will my logo look like everyone else's?</p>
+    <p class="ob-faq-a">It can, since the AI draws on common design patterns. Reduce the risk by picking less obvious styles and tweaking the AI's first suggestion rather than using it untouched.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I need design skills to use it?</p>
+    <p class="ob-faq-a">No — that's the whole point. You choose from AI-generated options and make simple colour and layout tweaks in a visual editor.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is Looka worth it over just using Canva?</p>
+    <p class="ob-faq-a">Depends what you need. Canva gives more manual control; Looka is faster if you want the AI to generate initial concepts and bundle in a wider brand kit.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>For a founder with no marketing spend yet and a launch date already set, this solves a real bottleneck: you can't print a business card, launch a website, or set up social profiles without something for the top corner. Getting an on-brand mark sorted in an afternoon, instead of a fortnight with a designer you can't yet afford, means the rest of the launch checklist can actually move.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>Before spending anything on branding, go to Looka's free logo maker, enter your business name and industry, and browse the concepts. Don't buy the first one — shortlist three, sleep on it, then commit to the $20 or $65 package once you're sure.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more small business AI case studies like this one?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">See also: <a class="ob-link" href="#/articles/write-business-plan-with-ai">once you've got your business plan sorted</a> and <a class="ob-link" href="#/articles/durable-ai-website-builder-30-seconds">carrying that same brand kit into an AI-built website</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://cropink.com/logo-statistics" target="_blank" rel="noopener noreferrer">Logo Statistics 2026 — Cropink</a>; <a href="https://freelanceratecalculator.net/blog/freelance-graphic-designer-rates-uk/" target="_blank" rel="noopener noreferrer">Freelance Graphic Designer Rates UK 2026 — Freelance Rate Calculator</a>; <a href="https://costbench.com/software/ai-design-tools/looka/" target="_blank" rel="noopener noreferrer">Looka Pricing 2026 — Costbench</a>.</p>
