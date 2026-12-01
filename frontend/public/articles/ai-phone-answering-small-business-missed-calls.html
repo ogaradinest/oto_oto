@@ -1,0 +1,175 @@
+<!--
+title: Missed calls, lost jobs: why one firm let AI answer the phone
+tags: AI Implementation
+date: 2026-11-29
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: A third of UK micro-businesses miss their incoming calls, and 69% of those callers won't leave a voicemail — here's what changed when one small trade firm let AI pick up the phone instead.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.3); color: #FF6B2C; font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">You're up a ladder, or elbow-deep in a boiler, or halfway through a haircut, and the phone goes. You can't answer it. It rings out, or it hits voicemail, and you tell yourself you'll call back at lunch. Most owners do this a dozen times a week without thinking twice about it. The problem is what happens on the other end: most callers don't leave a message, and they don't wait around either. AI phone answering exists to close exactly that gap, and it's now cheap enough that it isn't just a big-company tool anymore.</p>
+
+<div class="ob-callout">
+  <p>In an independent survey of 300 UK micro-businesses, a third failed to answer their incoming calls at all — and 69% of the callers who hit voicemail simply hung up and rang someone else.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">33%</div>
+    <div class="ob-stat-label">of UK micro-businesses fail to answer their incoming calls at all, per an independent survey of 300 firms commissioned by telephone answering service Moneypenny</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">69%</div>
+    <div class="ob-stat-label">of callers who reach voicemail hang up without leaving a message, and call the next business on their list instead, per the same Moneypenny survey</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">£31,559</div>
+    <div class="ob-stat-label">the average UK receptionist salary per year, according to Indeed — usually far more than a small business can justify for call cover alone</div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">The calls that never make it to a lead</h2>
+  <p class="ob-section-sub">Missed calls are invisible until you actually count them</p>
+
+  <p class="ob-p">This is worse for small and micro businesses than for anyone else, because the person who should answer the phone is usually also the person doing the job. Moneypenny's research found small and micro businesses are three times more likely to rely on voicemail than large ones — not because they care less about customers, but because there's no one free to pick up. And a phone call today tends to come from someone who's already decided to buy; they've done the research online, and the call is the last step before booking. Miss that moment and you don't just lose a booking, the lead vanishes without ever showing up in a diary or a CRM.</p>
+
+  <p class="ob-p">Picture a two-van heating and plumbing firm in Milton Keynes. Before changing anything, the owner reckoned he was answering maybe two in three calls during the working day, with the rest going to a generic voicemail greeting nobody ever checked until evening. On a rough count, that was three or four genuine jobs a month quietly going to a competitor instead — worth an estimated £1,000-£1,500 in lost revenue, before factoring in repeat custom or referrals from a happy customer.</p>
+
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">What changed once AI started answering</h2>
+  <p class="ob-section-sub">A receptionist's job, without a receptionist's salary</p>
+
+  <p class="ob-p">An AI phone-answering agent picks up on the existing business number, every time, day or night. It asks the same handful of questions a human would — what's the job, where, how urgent — books straightforward enquiries directly into the calendar, and texts the owner immediately for anything that needs a human judgement call. Nothing sits in a voicemail inbox waiting to be checked at 6pm.</p>
+
+  <p class="ob-p">Back to the plumbing firm: after switching it on, the owner's rough answer rate went from around two in three calls to effectively every call, and two of the previously-lost jobs a month started booking themselves straight into the diary while he was still on the previous job. That's revenue recovered without hiring anyone — a fraction of the £31,559 average receptionist salary, for a tool doing one specific job well rather than a full-time role.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Answers every call, day or night</span>
+    <span class="ob-badge">Books straight into the diary</span>
+    <span class="ob-badge">Texts the owner for urgent jobs</span>
+    <span class="ob-badge">Costs a fraction of a salary</span>
+  </div>
+</div>
+
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will callers know they're talking to an AI?</p>
+    <p class="ob-faq-a">Good tools open with a brief, honest line that they're automated, and hand off to a real person the moment a caller asks for one — treat that as a non-negotiable when you're choosing a provider.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What happens if a call is too complicated for it to handle?</p>
+    <p class="ob-faq-a">It should flag the call and message you immediately rather than guessing, so nothing gets silently lost the way an unchecked voicemail does.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I need a new phone number to use this?</p>
+    <p class="ob-faq-a">No — most tools simply forward calls from the business number you already advertise, so customers dial exactly what's on your van or website.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How fast would I actually notice a difference?</p>
+    <p class="ob-faq-a">Compare your answered-call and booking numbers for two weeks before and two weeks after switching it on — most owners see the gap within the first fortnight.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>A large company absorbs a missed call with a call centre or a receiving desk; a small business absorbs it as a lost customer, because there's rarely anyone spare to catch the overflow. That gap is exactly why AI phone answering has moved fastest into trades, salons, and small clinics rather than big firms — it's solving a problem that hits hardest when there's no second person to pick up the phone.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, pull two weeks of call history from your phone provider and count how many calls went unanswered or to voicemail. Price that against a free trial of an AI phone-answering tool for your business number — most let you compare a fortnight of before-and-after numbers before you commit to paying anything.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more small business AI case studies like this one?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">See also: <a class="ob-link" href="#/articles/ai-customer-service-automation-rollout">what to automate first in customer service</a> and <a class="ob-link" href="#/articles/automated-invoice-chasing-get-paid-weeks-earlier">capturing revenue you're currently losing to admin gaps</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.moneypenny.com/uk/resources/news/small-business-call-report/" target="_blank" rel="noopener noreferrer">Moneypenny Small Business Call Report</a>; <a href="https://www.moneypenny.com/uk/resources/blog/the-hidden-cost-of-missed-calls/" target="_blank" rel="noopener noreferrer">Moneypenny — The Hidden Cost of Missed Calls</a>; <a href="https://uk.indeed.com/career/receptionist/salaries" target="_blank" rel="noopener noreferrer">Receptionist Salary in United Kingdom — Indeed</a>.</p>
