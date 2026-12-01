@@ -1,0 +1,178 @@
+<!--
+title: The simple habit that makes AI dramatically more accurate
+tags: AI Implementation, AI Technology
+date: 2026-11-21
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: The single AI skill worth training staff on is not a tool or a platform. It is the specific habit of describing a task clearly enough that a colleague with no context could follow it too.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.3); color: #FF6B2C; font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">Google researchers found that a large language model's accuracy on a benchmark of maths word problems jumped from 17.9% to 56.9% when the exact same model was simply asked to show its reasoning step by step, rather than answer directly. Nothing about the model changed. Only the way the question was framed changed. This is the clearest evidence available that how a task is described to an AI matters as much as which AI tool is doing the work, and it is the one AI skill that pays off regardless of which platform a business happens to be using.</p>
+
+<div class="ob-callout">
+  <p>Anthropic's own documentation for its Claude models offers a simple test: show your prompt to a colleague who has no context on the task, and ask them to follow it. If they are confused about what you want, the AI will be too. That single check catches most of the vague instructions that produce vague, unreliable output.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">17.9% to 56.9%</div>
+    <div class="ob-stat-label">accuracy jump on a maths word-problem benchmark for the same model, before and after being asked to reason step by step (Google Research, arXiv)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">colleague test</div>
+    <div class="ob-stat-label">Anthropic's own recommendation: if a colleague with no context could not follow your prompt, the AI likely cannot either</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">3 elements</div>
+    <div class="ob-stat-label">task, context, and format: what MIT Sloan's guide identifies as the parts of a prompt that most directly shape output quality</div>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">The skill is describing, not the tool</h2>
+  <p class="ob-section-sub">Why the same AI gives wildly different answers to different people</p>
+
+  <p class="ob-p">Two people can use the exact same AI subscription and get completely different value from it, and the difference is rarely which features they know how to click. MIT Sloan's guide to effective prompts puts it plainly: the granularity of the input is directly proportional to the usefulness of the output. A vague request like 'write about our product' produces a vague answer. A request that states the audience, the purpose, the length, and what a good answer looks like produces something usable on the first attempt, without three rounds of follow-up corrections.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">State the audience and purpose</span>
+    <span class="ob-badge">Give the specific constraints</span>
+    <span class="ob-badge">Describe what a good answer looks like</span>
+  </div>
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">The chain-of-thought finding, in plain terms</h2>
+  <p class="ob-section-sub">Asking for the working, not just the answer</p>
+
+  <p class="ob-p">The Google study behind the 17.9% to 56.9% jump found something specific: asking a model to work through a problem step by step, rather than jump straight to a final answer, dramatically improved accuracy on tasks that required real reasoning. The practical version of this for a small business is simple. Instead of asking an AI tool to 'draft the reply' or 'summarise this contract,' ask it to first list what it noticed, then draft the reply based on that list. The extra step costs a few seconds and catches mistakes a jump-straight-to-the-answer prompt would miss entirely.</p>
+
+</div>
+
+<div class="ob-section">
+  <h2 class="ob-section-title">The colleague test, applied to your own prompts</h2>
+  <p class="ob-section-sub">A one-minute check before sending anything important through AI</p>
+
+  <p class="ob-p">Before relying on an AI-generated draft for something that matters, read back the instruction that produced it and ask honestly whether a new employee with zero context could have followed it and got the same result. If the instruction leaves room to guess the audience, the tone, or the level of detail wanted, the AI was guessing too. This is a habit, not a course. It takes longer to describe than it does to actually do once it becomes routine.</p>
+
+</div>
+
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Does prompt writing actually make a measurable difference to AI accuracy?</p>
+    <p class="ob-faq-a">Yes. Google researchers found that asking a model to reason through a problem step by step, rather than answer directly, raised accuracy on a maths word-problem benchmark from 17.9% to 56.9% for the identical model.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What is the simplest way to check if a prompt is clear enough?</p>
+    <p class="ob-faq-a">Anthropic's own documentation suggests showing the prompt to a colleague who has no context on the task. If they would be confused about what is wanted, the AI is likely to produce an equally confused or generic answer.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What should every prompt include to get a usable first result?</p>
+    <p class="ob-faq-a">MIT Sloan's guide identifies three elements that matter most: clear context (who this is for and why), specificity (constraints and details), and format (what the output should look like). Missing any one of these tends to produce a generic, unusable draft.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is this a skill worth actually training staff on, rather than just a tool subscription?</p>
+    <p class="ob-faq-a">Yes. The same AI subscription produces very different value depending on how clearly a task is described to it. Training the habit of clear description costs nothing beyond time and applies across every AI tool a business uses, not just one platform.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>A small business rarely has the budget to try three different AI platforms until one feels right. Getting more consistent, usable output from whichever tool is already being paid for is the highest-leverage, zero-cost improvement available, and it depends entirely on how clearly the task is described, not on which subscription tier is active.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, pick one AI tool already in regular use and rewrite the next three prompts sent to it using the colleague test: state who the output is for, what it needs to include, and what a good result looks like, before sending it. Compare the results against the usual quick, vague version of the same request.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want help working out where AI could save you the most time?</p>
+  <a class="ob-cta-btn" href="https://calendar.app.google/UugK49VvNqpE7iJN8" target="_blank" rel="noopener noreferrer">Book a free call with otobrothers</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">See also: <a class="ob-link" href="#/articles/ai-team-training-roadmap-by-role">a role-based AI training roadmap</a> and <a class="ob-link" href="#/articles/ai-workflow-embed-existing-tools">embedding AI into tools you already use</a> and <a class="ob-link" href="#/articles/ai-tool-category-map-smb">a map of AI tool categories for a small business</a> and <a class="ob-link" href="#/articles/ai-reality-check-skills-ethics-infrastructure">the skills gap behind most stalled AI projects</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Wei, Wang, Schuurmans, et al., Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (Google Research)</a>; <a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct" target="_blank" rel="noopener noreferrer">Anthropic, Claude Platform Docs, Prompting best practices</a>; <a href="https://mitsloanedtech.mit.edu/ai/basics/effective-prompts/" target="_blank" rel="noopener noreferrer">MIT Sloan Teaching &amp; Learning Technologies, Effective Prompts for AI: The Essentials</a>.</p>
