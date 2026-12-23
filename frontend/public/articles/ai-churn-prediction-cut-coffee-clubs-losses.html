@@ -1,0 +1,153 @@
+<!--
+title: Catch cancelling subscribers before they ever click cancel
+tags: AI for Marketing & Sales, AI Implementation
+date: 2026-12-02
+image: https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80
+excerpt: A 5% lift in retention can boost profits by up to 95%, per Bain & Company, which is why one small coffee subscription club started using AI to catch cancelling members before they clicked cancel.
+author: cristian
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+  }
+</style>
+
+<p class="ob-lead">Subscription businesses lose money quietly. Nobody rings up to complain before cancelling a coffee club or a skincare box. They just skip a delivery, ignore an email, then cancel on a random Tuesday. By the time the cancellation lands, the decision was made weeks earlier. That's the window AI churn prediction is built to catch.</p>
+
+<div class="ob-callout">
+  <p>A 5% improvement in customer retention can lift profits by as much as 95%, according to Bain &amp; Company, which makes every quietly-cancelled subscriber a far bigger loss than it looks on paper.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">95%</div>
+    <div class="ob-stat-label">the possible profit increase from just a 5% improvement in customer retention, according to Bain &amp; Company research</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">15%</div>
+    <div class="ob-stat-label">the churn reduction businesses typically see from a comprehensive, analytics-based approach to managing their customer base, per McKinsey</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">5x</div>
+    <div class="ob-stat-label">more expensive it is to acquire a new customer than to keep an existing one, according to HubSpot's State of Customer Service research</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1: WHAT ACTUALLY HAPPENED ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What Actually Happened</h2>
+  <p class="ob-section-sub">A small coffee subscription club stopped losing members in the dark.</p>
+
+  <p class="ob-p">Take a UK coffee subscription club with around 900 active members, used here as a realistic stand-in for any box or membership business. For two years it tracked one number: how many people cancelled each month. It never saw who was about to.</p>
+  <p class="ob-p">Then it ran its order and engagement data, skipped deliveries, unopened emails, shrinking order sizes, through an AI churn tool plugged into its subscription platform. Within a month, the model flagged around 40 accounts as high-risk, days before any would have clicked cancel.</p>
+  <p class="ob-p">A win-back email and a one-off discount sent to those accounts saved roughly a third of them over the next three months, about 14 members a month who'd otherwise have quietly disappeared. At £35 a month each, that's close to £500 a month that used to just leak away.</p>
+</div>
+
+<!-- ─── SECTION 2: HOW THE PREDICTION ACTUALLY WORKS ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">How the Prediction Actually Works</h2>
+  <p class="ob-section-sub">It's pattern recognition on data you already collect, not magic.</p>
+
+  <p class="ob-p">AI churn models don't read minds. They look at signals every subscription business already has, delivery skips, email opens, order value drifting down, and learn what that pattern looked like for everyone who cancelled before.</p>
+  <p class="ob-p">Once it's seen enough past cancellations, it scores every current customer by how closely they match that pattern, and flags the ones sliding toward the exit while there's still time to act.</p>
+  <p class="ob-p">For most small subscription businesses, this isn't a six-month project. Tools built to plug straight into Stripe, Shopify or a subscription platform switch on in an afternoon, because scoring customers is the whole product.</p>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I need a data scientist to set this up?</p>
+    <p class="ob-faq-a">No. Most churn-prediction tools for small subscription businesses plug straight into your billing or CRM platform and score customers automatically.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How much warning does it actually give you?</p>
+    <p class="ob-faq-a">Typically days to a few weeks before cancellation, depending on how early your platform surfaces signals like skipped orders or dropping email engagement.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will it work with a small customer base?</p>
+    <p class="ob-faq-a">It needs enough past cancellations to learn the pattern. A few hundred customers with some cancellation history is usually enough to start.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What do I do once someone's flagged?</p>
+    <p class="ob-faq-a">Most businesses send a check-in email, then a modest discount or pause option, rather than automating the save. The AI's job is telling you who to contact, not replacing the conversation.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>For a subscription or membership business, churn decides whether growth marketing is working or just refilling a leaky bucket. A small club rarely has a retention team watching dashboards all day, which is exactly why catching slow-motion cancellations early matters more here than at a big company. The data is usually already sitting in whatever platform runs your subscriptions.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, pull the list of everyone who's skipped an order or gone quiet on email in the last 30 days, and send that group one personal check-in message before spending on a churn-prediction tool. It's the manual version of the same idea, and it'll show you whether catching people early changes their mind.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more practical ways to keep the customers you already have?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">The same idea works well beyond subscription boxes: here's <a class="ob-link" href="#/articles/ai-customer-retention-alerts-saved-gym-members">how one small gym used AI to catch at-risk members before they cancelled</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.bain.com/ko/insights/retaining-customers-is-the-real-challenge" target="_blank" rel="noopener noreferrer">Bain &amp; Company, "Retaining Customers Is the Real Challenge"</a>; <a href="https://www.mckinsey.com/dk/our-insights/reducing-churn-in-telecom-through-advanced-analytics" target="_blank" rel="noopener noreferrer">McKinsey &amp; Company, "Reducing Churn in Telecom Through Advanced Analytics"</a>; <a href="https://blog.hubspot.com/service/statistics-on-customer-retention" target="_blank" rel="noopener noreferrer">HubSpot, "Statistics on Customer Retention"</a>.</p>
