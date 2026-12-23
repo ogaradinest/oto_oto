@@ -1,0 +1,151 @@
+<!--
+title: Stop rambling: let AI sharpen your elevator pitch before launch
+tags: AI for Marketing & Sales, AI Implementation
+date: 2026-12-03
+image: https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80
+excerpt: Investors spend an average of just 3 minutes and 44 seconds reviewing a pitch deck, and your elevator pitch is the only reason they open it at all.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+  }
+</style>
+
+<p class="ob-lead">Someone at a networking event asks what you do, and what comes out is three sentences of backstory, a pause, and a face that's already looking for the bar. It happens to almost everyone who hasn't practised this on purpose. The good news: an AI can turn a messy ramble into a tight, repeatable pitch in about twenty minutes, if you feed it the right facts first.</p>
+
+<div class="ob-callout">
+  <p>Investors spend an average of just 3 minutes and 44 seconds reviewing a full pitch deck, and your 30-second elevator pitch is the only reason they open it at all.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">3:44</div>
+    <div class="ob-stat-label">the average time VCs spend reviewing a startup's entire pitch deck, according to DocSend research covered by TechCrunch</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">27 sec</div>
+    <div class="ob-stat-label">how little time it takes someone to form a lasting first impression of you, per a widely cited behavioural study reported by Inc.</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">30-60 sec</div>
+    <div class="ob-stat-label">the length an elevator pitch should actually run, according to MIT's Communication Lab guidance for founders</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1: WHY MOST ELEVATOR PITCHES FALL APART ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Why most elevator pitches fall apart</h2>
+  <p class="ob-section-sub">It's not nerves, it's trying to say everything at once.</p>
+
+  <p class="ob-p">The instinct is to cram in the market size, the tech, the founding story and the ask, all before the lift reaches the fourth floor. Listeners can't hold onto that much, and the pitch becomes background noise. The fix isn't more polish, it's less content: one problem, one audience, one proof point, said in a way a stranger could repeat back five minutes later.</p>
+  <p class="ob-p">A Milton Keynes personal trainer launching an app for busy parents kept opening with 'an AI-powered fitness platform that leverages machine learning for personalised programming', accurate, and instantly forgettable. After rebuilding the pitch around one line, 'parents get a 20-minute workout that fits between the school run and the next meeting', she started getting 'tell me more' instead of polite nods, at three different funding events that same month.</p>
+</div>
+
+<!-- ─── SECTION 2: BUILD IT WITH AI IN FOUR PROMPTS ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Build it with AI in four prompts</h2>
+  <p class="ob-section-sub">Treat the AI like a sharp editor, not a script writer.</p>
+
+  <p class="ob-p">Start by giving it raw material, not a request to 'write me a pitch'. Feed it: the problem in one sentence, who has it worst, what you built, and one number that proves it works (revenue, users, time saved). Ask for three versions, 15 seconds, 30 seconds, 60 seconds, so you've got the short one for a hallway and the longer one for a seated meeting.</p>
+  <p class="ob-p">Then edit against the AI, not with it. Delete every adjective it added (revolutionary, innovative, disruptive) and read what's left out loud; if it still makes sense, it's honest. Ask it to rewrite the pitch as a single sentence a ten-year-old could repeat back, that's usually the version worth memorising, and the one that survives the moment someone actually asks a follow-up question.</p>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How long should my elevator pitch actually be?</p>
+    <p class="ob-faq-a">Aim for 30 seconds as the default, with a 15-second version ready for a quick hallway introduction. Anything over 60 seconds turns into a monologue, not a pitch.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Can I really write this with a free AI tool?</p>
+    <p class="ob-faq-a">Yes. A free ChatGPT or Claude account is enough, the quality comes from what facts you feed it, not which model you use.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Should my pitch be different for investors versus customers?</p>
+    <p class="ob-faq-a">The structure stays the same, but the proof point changes: investors want a number that signals scale, customers want a number that signals relief from their specific problem.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What's the single biggest mistake founders make?</p>
+    <p class="ob-faq-a">Leading with the technology instead of the problem. Nobody outside your industry cares how it works until they understand why it matters to them.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>For a small business or a solo founder, the elevator pitch isn't just for investors, it's what you say to a potential supplier, a first hire, or the person next to you at a trade event who turns out to run the exact company you wanted to partner with. Getting it tight with AI costs nothing but twenty minutes, and it means the one chance you get with a stranger doesn't depend on how well you slept the night before.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, write your raw pitch facts in four lines (problem, audience, solution, proof point), feed them to an AI with a request for 15-, 30- and 60-second versions, then say the 30-second one out loud to someone outside your industry and watch their face.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more tips like this before you launch?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Your elevator pitch <a class="ob-link" href="#/articles/write-a-value-proposition-with-ai">pairs well with a value proposition built the same way</a>, so once your thirty seconds are tight, use the same facts to sharpen the promise on your website.</p>
+
+<p class="ob-sources">Sources: <a href="https://techcrunch.com/2015/06/08/lessons-from-a-study-of-perfect-pitch-decks-vcs-spend-an-average-of-3-minutes-44-seconds-on-them/" target="_blank" rel="noopener noreferrer">TechCrunch - Lessons From a Study of Perfect Pitch Decks (DocSend research)</a>; <a href="https://www.inc.com/peter-economy/according-to-this-truly-surprising-new-study-you-have-just-27-seconds-to-make-a-first-impression.html" target="_blank" rel="noopener noreferrer">Inc. - You Have Just 27 Seconds to Make a First Impression</a>; <a href="https://mitcommlab.mit.edu/eecs/commkit/elevator-pitch" target="_blank" rel="noopener noreferrer">MIT Communication Lab - Elevator Pitch Criteria for Success</a>.</p>
