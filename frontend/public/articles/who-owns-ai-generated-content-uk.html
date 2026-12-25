@@ -1,0 +1,179 @@
+<!--
+title: Before you claim AI content as yours, know what UK law says
+tags: AI Governance, AI for Marketing & Sales
+date: 2026-12-17
+image: https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80
+excerpt: 78% of respondents to the government's survey question opposed keeping special UK copyright for purely AI-made work, so here's how to make sure the content you create with AI is really yours.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">You've used ChatGPT to draft your new brochure and an image tool for the blog headers. Then someone at a networking breakfast tells you that anything made with AI is free for anyone to copy. Someone else says the opposite: you typed the prompt, so you own it, end of. Both are wrong, and it matters when your marketing is your shop window.</p>
+
+<div class="ob-callout">
+  <p>In March 2026 the UK government said copyright should keep protecting work created with AI assistance, but proposed scrapping protection for work made by AI alone.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">78%</div>
+    <div class="ob-stat-label">of respondents to the government's survey question opposed keeping UK protection for purely computer-generated works (UK Government report on copyright and AI, 2026)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">50 years</div>
+    <div class="ob-stat-label">how long UK protection for a computer-generated work lasts from the date it was made (UK Government report on copyright and AI)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">1988</div>
+    <div class="ob-stat-label">the year UK law started protecting computer-generated works, decades before ChatGPT (UK Government report on copyright and AI)</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">The UK has an odd rule, and it may not last</h2>
+  <p class="ob-section-sub">Section 9(3) gives machine-made work an owner, for now</p>
+
+  <p class="ob-p">Under section 9(3) of the Copyright, Designs and Patents Act 1988, when a work is computer-generated with no human author, the author is taken to be the person who made the arrangements needed to create it. On paper, that might be you, typing the prompt, though no court has tested it.</p>
+  <p class="ob-p">The government's March 2026 report on copyright and AI admits it's unclear how this works, because copyright needs originality, which is tied to human creativity. It proposed removing the protection unless evidence of its value turns up. Nothing had been legislated by late 2026, so the rule stands, on shaky ground.</p>
+  <p class="ob-p">Work where your own creativity shows is safer: the report says copyright should continue to protect works created with AI assistance. The US is stricter. Its Copyright Office said in January 2025 that prompts alone aren't enough, though selecting, arranging or modifying the output can count.</p>
+</div>
+
+<!-- ─── SECTION 2 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Three habits that keep your content yours</h2>
+  <p class="ob-section-sub">Human input, a paper trail, and the small print</p>
+
+  <p class="ob-p">First, add real human input: rewrite drafts in your voice, and edit images rather than posting the first result. Second, keep dated records of prompts, drafts and edits to show what you contributed. Third, read the tool's terms. OpenAI's terms for UK users say you own the output, as far as the law allows, but warn that others may get similar output. No tool can create copyright the law doesn't recognise.</p>
+  <p class="ob-p">Picture a four-person dog treat brand with 40 one-prompt social graphics and a brochure the owner rewrote line by line over three evenings. The brochure is on solid ground. The graphics aren't, so a rival reusing one would be hard to stop. For the logo, they pay a designer £300 to rework the AI concept by hand.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Add your own edits</span>
+    <span class="ob-badge">Save prompts and drafts</span>
+    <span class="ob-badge">Read the tool's terms</span>
+    <span class="ob-badge">Humans on key assets</span>
+  </div>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Can a competitor copy the images I made with AI?</p>
+    <p class="ob-faq-a">If you added little beyond a prompt, you'd struggle to stop them. The more of your own creative choices in the final piece, the stronger your position.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Does OpenAI own what I make with ChatGPT?</p>
+    <p class="ob-faq-a">No. Its terms for UK users assign any rights it has in the output to you. That doesn't make the output unique, or guarantee copyright exists.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is the UK law about to change?</p>
+    <p class="ob-faq-a">Possibly. The government proposed removing protection for purely computer-generated works in March 2026, but nothing had been legislated by late 2026.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Does the US rule matter if I'm UK-based?</p>
+    <p class="ob-faq-a">It can if you sell, license or publish there, where prompts alone don't make you an author.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>Small firms use AI for exactly the content that builds a brand: web copy, social posts, product images. If you can't show you own it, you can't easily stop a rival lifting it. A few habits now cost far less than a dispute later. This is general information, not legal advice; for a valuable brand asset, talk to an IP solicitor.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, pick your three most valuable AI-assisted assets (say your homepage copy, logo and main brochure), make a dated folder for each with the prompts, drafts and your edits, and check the output terms of the tool you used.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more practical AI ideas for your business?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Want to go further? Read about <a class="ob-link" href="#/articles/who-is-liable-when-ai-makes-a-mistake">who is liable when AI gets it wrong</a>, or <a class="ob-link" href="#/articles/ai-usage-policy-staff-template">a simple AI usage policy for your staff</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence" target="_blank" rel="noopener noreferrer">GOV.UK: Report on copyright and artificial intelligence (March 2026)</a>; <a href="https://bratby.law/copyright-and-ai-training-exception-2026/" target="_blank" rel="noopener noreferrer">Bratby Law: UK copyright and AI training exception dropped in 2026 (updated October 2026)</a>; <a href="https://copyright.gov/newsnet/2025/1060.html" target="_blank" rel="noopener noreferrer">US Copyright Office: Copyright Office releases Part 2 of Artificial Intelligence Report</a>; <a href="https://openai.com/policies/eu-terms-of-use/" target="_blank" rel="noopener noreferrer">OpenAI: Terms of Use (EEA, Switzerland and UK)</a>.</p>
