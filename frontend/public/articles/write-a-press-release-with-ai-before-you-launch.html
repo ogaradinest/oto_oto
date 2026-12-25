@@ -1,0 +1,177 @@
+<!--
+title: Why journalists delete your launch news, and how AI fixes it
+tags: AI for Marketing & Sales, AI Implementation
+date: 2026-12-08
+image: https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80
+excerpt: Journalists say fewer than a quarter of the pitches in their inbox are even relevant to what they cover, which is exactly the problem AI can fix if you use it right.
+author: cristian
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">Two days from launch, someone asks, 'did you send anything to the local paper?' Most founders either skip the press release entirely or pay an agency a few hundred quid for three paragraphs of corporate waffle. There's a faster, cheaper middle path, and it starts with understanding why most releases get deleted unread.</p>
+
+<div class="ob-callout">
+  <p>Journalists say fewer than a quarter of the pitches in their inbox are even relevant to what they cover, and they respond to roughly 3% of them.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">72%</div>
+    <div class="ob-stat-label">of journalists say fewer than a quarter of the pitches they receive are relevant to what they actually cover (PR Newswire's 2026 State of the Media Report)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">3%</div>
+    <div class="ob-stat-label">is roughly how many pitches journalists respond to at all, according to outreach research compiled by eReleases</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">6x</div>
+    <div class="ob-stat-label">more engagement a press release gets when it includes multiple images, per Cision's media research</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1: WHY PITCHES GET IGNORED ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Why your pitch probably won't get opened</h2>
+  <p class="ob-section-sub">It's not that journalists are busy. It's that most releases read exactly the same.</p>
+
+  <p class="ob-p">Journalists aren't ignoring you out of spite. PR Newswire's 2026 State of the Media Report found 72% say fewer than a quarter of the pitches in their inbox are relevant to what they cover. eReleases puts the overall response rate at roughly 3%. The bottleneck is relevance and noise, not writing quality.</p>
+  <p class="ob-p">Here's the useful part for a founder with zero PR budget: AI is good at exactly what most releases get wrong, cutting the fluff and leading with the one fact that matters. The trick is feeding it real facts, not typing 'write me a press release' and hoping.</p>
+</div>
+
+<!-- ─── SECTION 2: FIVE STEPS ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">The five-step AI press release</h2>
+  <p class="ob-section-sub">Treat the AI like a sharp intern, not a magic button.</p>
+
+  <p class="ob-p">Give the AI raw facts: what's launching, when, who it's for, one number that proves it matters, and a quote from you. Ask for the inverted pyramid, most newsworthy line first, boilerplate last, and keep it to 300-400 words, the length eReleases flags as what actually gets read.</p>
+  <p class="ob-p">Then push back on the draft. AI leans on words like 'revolutionary' by default; delete every one. Ask for a version with no adjectives at all and see what's left, that's usually the real story. Picture a Milton Keynes café owner running this exact process for an AI-booked events calendar: the first draft is three paragraphs of buzzwords, the adjective-free rewrite is one line, 'book a private event here in under a minute', and that's the version a regional food blog would actually pick up.</p>
+  <p class="ob-p">Last step: don't blast a generic list. Email three or four journalists, by name, who've covered similar local businesses before. Cision found email is the preferred channel for 87% of journalists, and a release with even one photo attached travels further than plain text.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Feed it real facts</span>
+    <span class="ob-badge">Lead with the news</span>
+    <span class="ob-badge">Cut every buzzword</span>
+    <span class="ob-badge">Try a no-adjective version</span>
+    <span class="ob-badge">Send by name, not to a list</span>
+  </div>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions founders ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I need a PR agency to send a press release?</p>
+    <p class="ob-faq-a">No. For local or trade coverage, a well-targeted email from the founder works fine. Agencies earn their fee on national relationships and volume, not on the writing.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How long should an AI-written press release be?</p>
+    <p class="ob-faq-a">Aim for 300-400 words. Longer releases get skimmed, not read, and journalists are already working through hundreds of pitches a week.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What's the biggest mistake founders make with AI press releases?</p>
+    <p class="ob-faq-a">Sending the first draft untouched. AI defaults to hype words and generic quotes, so strip both before anyone else sees it.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Where should I send it first?</p>
+    <p class="ob-faq-a">Local and trade press before national outlets. They're more likely to cover a small business, and more likely to reply at all.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>For a small business, a press release isn't about getting famous, it's about earning one credible mention you can reuse everywhere: the website, investor updates, a LinkedIn post. AI makes the first draft nearly free, which matters when an agency retainer runs into four figures a month. The only real cost left is being honest about whether the story is newsworthy at all.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, draft one press release for whatever's happening in your business next month using the five-step process above, strip every buzzword from the first AI draft, and send it personally, by name, to three real journalists instead of a mailing list.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more launch prep you can do with AI?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">A press release <a class="ob-link" href="#/articles/write-a-marketing-plan-with-ai-before-you-launch">pairs well with a marketing plan built the same way</a>, so your launch news lands inside a plan rather than on its own.</p>
+
+<p class="ob-sources">Sources: <a href="https://mediablog.prnewswire.com/2026/05/27/2026-state-of-the-media-takeaways/" target="_blank" rel="noopener noreferrer">PR Newswire, 2026 State of the Media Report takeaways</a>; <a href="https://www.ereleases.com/55-press-release-statistics" target="_blank" rel="noopener noreferrer">eReleases, 55+ Press Release Statistics for 2026</a>; <a href="https://www.cision.com/resources/articles/why-do-journalists-ignore-your-pr-pitch/" target="_blank" rel="noopener noreferrer">Cision, Why Do Journalists Ignore Your PR Pitch</a>.</p>
