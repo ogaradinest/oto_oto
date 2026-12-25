@@ -1,0 +1,181 @@
+<!--
+title: Chatbots fail from doing too much, not from sounding robotic
+tags: AI Implementation, AI Strategy
+date: 2026-12-09
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: Only 27% of customers give a chatbot a second chance after a bad experience, but the fix isn't a more human voice, it's a narrower job description.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">Picture the chatbot that ruined your day once: it looped the same canned line, couldn't find your order, and never once offered to put you through to an actual person. That memory is probably why you've put off adding AI chat to your own site. Fair enough, except the data says the robotic voice was never really the problem.</p>
+
+<div class="ob-callout">
+  <p>87% of customers say they need a human agent still reachable when a business uses AI for customer service, and only 27% would give a chatbot a second chance after one bad experience.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">87%</div>
+    <div class="ob-stat-label">of customers say access to a human agent is essential whenever a business uses generative AI in customer service (Gartner, 2026)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">27%</div>
+    <div class="ob-stat-label">would try a chatbot again after a single bad experience, so the first conversation is the only one that really matters (Gartner, 2026)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">71%</div>
+    <div class="ob-stat-label">of consumers say chatbots have genuinely improved over the past year or two, yet over 70% still want a human for anything emotional or complicated (Capgemini, 2025)</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1: THE REAL PROBLEM ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">The bot people remember badly wasn't 'too robotic'</h2>
+  <p class="ob-section-sub">It was a bot with too big a job</p>
+
+  <p class="ob-p">Think about the worst chatbot you've dealt with. It probably didn't fail because its sentences sounded stiff. It failed because it tried to handle a refund, a complaint and a delivery query all through one tiny text box, got confused, and gave you no way out. A small hardware supplier learned this the hard way: they switched on an AI widget meant to answer 'anything', watched it guess wrong on order statuses and warranty claims, and pulled it within a month after complaints piled up. The tone was never the complaint on the reviews. 'It couldn't help me' was.</p>
+</div>
+
+<!-- ─── SECTION 2: THE FIX ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Give it one job, and a visible way out</h2>
+  <p class="ob-section-sub">That's the whole fix</p>
+
+  <p class="ob-p">A local opticians took the opposite approach: their chatbot only books appointments and answers opening-hours questions, nothing else, and every reply ends with a one-tap link to call the branch. Six months in, there isn't a single review mentioning the bot, good or bad, which for a chatbot is close to the best review you can get. Reception stopped fielding roughly 15 routine calls a day, and the two questions it's scoped for get answered at midnight as easily as at midday.</p>
+
+  <div class="ob-barrier-grid">
+    <div class="ob-barrier-card">
+      <h4>Give it one job</h4>
+      <p>Two or three questions you already answer on repeat, nothing more</p>
+    </div>
+    <div class="ob-barrier-card">
+      <h4>Show the way out</h4>
+      <p>A one-tap handoff to a real person on every reply</p>
+    </div>
+    <div class="ob-barrier-card">
+      <h4>Watch the handoff rate</h4>
+      <p>If more people ask for a human straight away, the scope is too wide</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do customers need to know they're talking to a bot?</p>
+    <p class="ob-faq-a">In the UK, usually yes. The CMA expects clear disclosure, and most customers don't mind once the bot is actually useful for what they asked.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">So is tone not worth fixing at all?</p>
+    <p class="ob-faq-a">It's worth being plain and direct, not falsely chatty. But scope is the bigger lever: a narrow, reliable bot in flat language beats a chatty one that still gets things wrong.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How do I know if my chatbot is helping or annoying people?</p>
+    <p class="ob-faq-a">Track how often someone asks for a human straight away. A rising rate means the bot's scope is wider than what it can actually handle.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What should my first AI chatbot actually handle?</p>
+    <p class="ob-faq-a">Pick two or three questions you already answer on repeat, like opening hours, order status or booking, and leave everything else to a person.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>You don't have a spare customer service team to absorb a bad chatbot rollout the way a bigger company can. One bad automated reply on a review site sticks around, and you don't have the volume of good interactions to bury it. The upside is that a narrowly scoped bot is also far cheaper and quicker to set up than the 'answer anything' version, so the safer option is also the one that fits a small team's time and budget.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, list the three questions your team answers most often by phone or email, and scope your next chatbot (or your existing one) to just those, with a one-tap handoff to a person for everything else.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more straight answers about AI in a small business?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">The good news is that <a class="ob-link" href="#/articles/build-ai-customer-support-chatbot-one-afternoon">you can build a narrowly scoped one in an afternoon</a>, and if you're worried about how customers will react, it's worth reading up on <a class="ob-link" href="#/articles/will-customers-trust-you-less-for-using-ai">trust in AI customer service</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.gartner.com/en/newsroom/press-releases/2026-09-02-gartner-finds-only-27-percent-of-customers-would-try-a-chatbot-again-after-a-negative-experience" target="_blank" rel="noopener noreferrer">Gartner, Gartner Survey Finds Only 27% of Customers Would Try a Chatbot Again After a Negative Experience</a>; <a href="https://www.gartner.com/en/newsroom/press-releases/2026-08-04-gartner-survey-finds-87-percent-of-customers-say-companies-using-genai-for-customer-service-must-provide-access-to-a-human-agent0" target="_blank" rel="noopener noreferrer">Gartner, Gartner Survey Finds 87% of Customers Say Companies Using GenAI for Customer Service Must Provide Access to a Human Agent</a>; <a href="https://www.capgemini.com/news/press-releases/generative-and-agentic-ai-set-to-transform-customer-service-into-a-strategic-value-driver-for-businesses/" target="_blank" rel="noopener noreferrer">Capgemini, Generative and agentic AI set to transform customer service into a strategic value driver for businesses</a>.</p>
