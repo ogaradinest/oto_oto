@@ -1,0 +1,186 @@
+<!--
+title: Bad product photos lose sales, and AI now makes good ones cheap
+tags: AI for Marketing & Sales, AI Implementation
+date: 2026-12-11
+image: https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80
+excerpt: 29% of UK shoppers have abandoned a purchase over missing or poor product images, and AI photo tools now make good ones cheap.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">If you sell online, you know the photos are the slog: the lightbox, the shadows, an evening of editing, or paying someone and waiting a week. AI photo tools now handle much of that in minutes. The trick is using them to show your product better, not to show a product you don't actually sell.</p>
+
+<div class="ob-callout">
+  <p>29% of UK shoppers have abandoned a purchase because product images were missing or poor quality.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">60%</div>
+    <div class="ob-stat-label">of UK online shoppers name product images and videos as an important product page element, the top answer (Salsify 2026 Consumer Research)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">36%</div>
+    <div class="ob-stat-label">of UK shoppers have returned an item because the product content was wrong, such as misleading images (Salsify 2026 Consumer Research)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">17%</div>
+    <div class="ob-stat-label">of US online shoppers would not feel confident enough to buy at all if they knew a product image was AI-generated (Baymard Institute, June 2026 survey)</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">A before-and-after you could copy</h2>
+  <p class="ob-section-sub">Picture a tiny jewellery shop doing it the old way, then the new way.</p>
+
+  <p class="ob-p">Picture a handmade jewellery shop adding 15 new pieces a month. Before: a freelance photographer at about £20 a product, so roughly £300 a month, plus a week's wait before anything goes live. Lifestyle shots happen twice a year, if that.</p>
+  <p class="ob-p">After: the owner shoots each piece on her phone against plain card by a window. AI removes the background for matching white shots and adds one styled scene per listing, say a marble dish. Photo spend drops to a subscription, listing time falls from a week to an afternoon, and in our example conversion on refreshed listings creeps from 1.5% to 2%.</p>
+</div>
+
+<!-- ─── SECTION 2 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What the tools actually do now</h2>
+  <p class="ob-section-sub">You may already have one built into your shop.</p>
+
+  <p class="ob-p">On Shopify, the file editor's AI media generation can swap a background for a solid colour or make it transparent, generate a new setting from a text prompt such as "change background to a studio", and extend the edges of a photo. Shopify says it is free on all plans for a limited time, so check what your plan includes today.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Background removal</span>
+    <span class="ob-badge">Matching white shots</span>
+    <span class="ob-badge">AI lifestyle scenes</span>
+    <span class="ob-badge">Extended crops</span>
+  </div>
+</div>
+
+<!-- ─── SECTION 3 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Where AI photos go wrong</h2>
+  <p class="ob-section-sub">The product in the picture must be the product in the box.</p>
+
+  <p class="ob-p">Shoppers are wary. Baymard found 60% of US online shoppers would feel less confident if they knew images were AI-generated. In the UK, the Advertising Standards Authority treats images as visual claims that must not exaggerate a product, and says an "AI-generated" disclaimer is unlikely to fix an ad that misleads.</p>
+  <p class="ob-p">So use AI to change the background, never the product. Keep colour, size and finish true, and keep one plain, lightly edited shot on every listing.</p>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I need to tell customers my photos used AI?</p>
+    <p class="ob-faq-a">Accuracy matters most. The ASA says a disclaimer is unlikely to rescue an image that gives a false impression, so get the product right first.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Can AI rescue bad phone photos?</p>
+    <p class="ob-faq-a">Partly. It is great at backgrounds and consistency, weaker at fixing blur or bad lighting on the product. Shoot in soft daylight.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will marketplaces accept AI backgrounds?</p>
+    <p class="ob-faq-a">Each marketplace sets its own image rules. Read the seller guidelines for every channel before you switch your catalogue over.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How much time will it really save?</p>
+    <p class="ob-faq-a">The big saving is usually editing and waiting for a photographer. Time one listing before and after to get your own number.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>Big retailers have studios. A small shop has a phone and a kitchen table. AI closes much of that gap for the price of a subscription, which matters when poor images send nearly a third of UK shoppers elsewhere. But small sellers live on reviews, so an image that oversells costs you twice: once in the refund, once in the review.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, reshoot your five best-selling products on your phone against plain card in daylight, run them through an AI background tool for matching white shots, then compare their sales over the next month with five untouched listings.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more practical AI ideas for your business?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Want to go further? Read about <a class="ob-link" href="#/articles/ai-product-descriptions-halved-shop-listing-time">how AI can halve the time it takes to write product listings</a>, or <a class="ob-link" href="#/articles/will-customers-trust-you-less-for-using-ai">whether customers trust you less for using AI</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.salsify.com/blog/research-spotlight-uk-consumer-trends-shopping-habits" target="_blank" rel="noopener noreferrer">Salsify: Research spotlight, UK consumer trends and shopping habits (2026 Consumer Research)</a>; <a href="https://baymard.com/research-articles/ai-engagement-quantitative-ux-insights-2026" target="_blank" rel="noopener noreferrer">Baymard Institute: AI engagement, quantitative UX insights 2026</a>; <a href="https://help.shopify.com/en/manual/ai-powered-tools/media-generation" target="_blank" rel="noopener noreferrer">Shopify Help Center: Media generation in the file editor</a>; <a href="https://www.asa.org.uk/advice-online/use-of-generative-artificial-intelligence-ai.html" target="_blank" rel="noopener noreferrer">ASA / CAP: Use of generative artificial intelligence (AI) in ads</a>.</p>
