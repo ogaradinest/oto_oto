@@ -1,0 +1,175 @@
+<!--
+title: Your first support hire could be an AI agent called Fin
+tags: AI Implementation, AI Technology
+date: 2026-12-06
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: Intercom's own AI agent, Fin, now resolves 81% of its customer support tickets without a human ever stepping in, and you can wire it into your business before you've hired a single support rep.
+author: cristian
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">Picture it: you launched your online shop this morning, and by 11pm someone's messaging asking where their order is. You're asleep. By the time you wake up, there's a one-star review about 'no customer service.' That's the moment most new founders realise support isn't something to 'get to later', it decides whether people trust you enough to buy again. Fin, the AI agent built by Intercom, reads your actual help docs and answers like a real team member would, at 2am, on day one.</p>
+
+<div class="ob-callout">
+  <p>Fin now resolves 81% of all Intercom's own customer support volume, with zero human involvement.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">81%</div>
+    <div class="ob-stat-label">of Intercom's own support tickets are resolved by Fin, its AI agent, without a human stepping in (Intercom, 2026)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">85%</div>
+    <div class="ob-stat-label">of customers say they'll give a business no more than two bad experiences before switching to a competitor (Esendex UK consumer survey)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">50%+</div>
+    <div class="ob-stat-label">of UK customers get frustrated once a reply takes longer than five hours to arrive (Esendex UK consumer survey)</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1: WHAT FIN DOES ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What Fin actually does all day</h2>
+  <p class="ob-section-sub">It reads your docs, then answers your customers like it's always worked there</p>
+
+  <p class="ob-p">Fin isn't a chatbot with a script. You point it at your help centre, your FAQ page, your refund policy, past support tickets, whatever already describes how your business works, and it answers customer questions in chat, email or WhatsApp using that material, in plain language, in your tone. If it genuinely doesn't know, it says so and hands the conversation to a human rather than guessing.</p>
+  <p class="ob-p">A one-person candle business shows the shape of it: before launch, the founder fed Fin her Shopify order-tracking link, shipping times and a page of 'what if my candle arrived cracked' answers. In her first month trading, it handled roughly two-thirds of the 'where's my order' messages on its own, at any hour, while she was still making the candles herself.</p>
+</div>
+
+<!-- ─── SECTION 2: SET-UP AND COST ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Setting it up, and what it costs</h2>
+  <p class="ob-section-sub">No developer required, and you only pay when it solves something</p>
+
+  <p class="ob-p">Connect it to whatever already explains your business: a help centre, or just a FAQ doc and your policies. Feed it a batch of real questions so it learns your phrasing, set two or three hard escalation rules (refunds over a certain amount, anything that sounds like a complaint), then launch it on a slice of your traffic first and widen it out once you trust it.</p>
+  <p class="ob-p">Fin is priced per resolution: $0.99 for each conversation it actually closes, nothing if it fails or escalates. It sits on Intercom's Essential plan, from $19 per seat a month billed annually, with a 14-day free trial and no card required. Worth knowing pre-revenue: Intercom's Early Stage programme offers a 93% discount to startups that have raised under $10M with 15 or fewer people on the team.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Connect your docs</span>
+    <span class="ob-badge">Train on real questions</span>
+    <span class="ob-badge">Set escalation rules</span>
+    <span class="ob-badge">Launch small, then widen</span>
+  </div>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions founders ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will it just make something up when it doesn't know the answer?</p>
+    <p class="ob-faq-a">It's meant to stay grounded in your docs, policies and past tickets, and hand off to a human rather than inventing an answer.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I need a proper help centre already set up?</p>
+    <p class="ob-faq-a">No. A solid FAQ page and your key policies are enough to start with. You can add more detail as it flags gaps.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What happens if a customer insists on speaking to a human?</p>
+    <p class="ob-faq-a">It's built to recognise that and escalate straight away rather than talking them out of it.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is this only worth it once I've got a support team?</p>
+    <p class="ob-faq-a">It's arguably more useful before that. It stands in for the team you can't yet afford to hire, which is exactly the gap most new founders fall into.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>For a small or brand-new business, support is usually the first thing to slip, not because owners don't care, but because there's only one of them and a dozen other jobs competing for the same hour. A tool only charged when it actually resolves something removes the worry of paying for a seat that sits half-idle, and the escalation rules mean you're never handing over more than you're comfortable with.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>Sign up for Intercom's 14-day free trial this week, feed Fin your top ten FAQ answers plus your shipping and returns policy, and run it on a small slice of your chat volume. After a few days, pull the list of questions it couldn't answer: that list is your real FAQ page, written by your actual customers.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more AI tools worth knowing before you launch?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Support isn't only about chat either: <a class="ob-link" href="#/articles/ai-receptionist-locksmith-missed-calls">see how an AI receptionist stopped a locksmith losing jobs to missed calls</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.intercom.com/blog/automate-customer-service-while-improving-customer-experience/" target="_blank" rel="noopener noreferrer">Intercom, Transformation in action: automating 81% of customer service</a>; <a href="https://www.smetoday.co.uk/features/half-of-brits-unwilling-to-wait-over-five-hours-for-customer-service-response" target="_blank" rel="noopener noreferrer">SME Today, Half of Brits unwilling to wait over five hours for customer service response (Esendex survey)</a>; <a href="https://www.intercom.com/pricing" target="_blank" rel="noopener noreferrer">Intercom, Fin AI Agent pricing</a>.</p>
