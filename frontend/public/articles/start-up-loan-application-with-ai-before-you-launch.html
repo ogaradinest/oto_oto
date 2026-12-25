@@ -1,0 +1,183 @@
+<!--
+title: Use AI to make your Start Up Loan application clear and convincing
+tags: AI Strategy, AI Implementation
+date: 2026-12-24
+image: https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80
+excerpt: Start Up Loans now lend up to £25,000 at a fixed 7.5%, and your application stands or falls on a business plan and 12-month cash flow forecast that AI can help you sharpen.
+author: cristian
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">You've got the idea, maybe a few early customers, and a number in your head for the van and kit. The government-backed Start Up Loan looks like the obvious route. Then you see the list: a business plan, a 12-month cash flow forecast, a personal budget and three months of bank statements. That's where plenty of founders stall.</p>
+
+<div class="ob-callout">
+  <p>A Start Up Loan is a personal loan of up to £25,000 at a fixed 7.5%, so the forecast you hand in is a promise you'll be repaying for up to five years.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">£25,000</div>
+    <div class="ob-stat-label">the most one person can borrow, from a minimum of £500, repaid over 1 to 5 years (GOV.UK)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">7.5%</div>
+    <div class="ob-stat-label">fixed yearly interest on new loans since 6 April 2026, up from 6% (Start Up Loans)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">12 months</div>
+    <div class="ob-stat-label">of free mentoring for successful applicants (GOV.UK)</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Know what you're applying for</h2>
+  <p class="ob-section-sub">Get the facts straight before you open a chatbot.</p>
+
+  <p class="ob-p">It's an unsecured personal loan with a credit check, no application fee and no early repayment fee. You need to be 18 or over, have the right to work in the UK, and be starting out or trading for under five years.</p>
+  <p class="ob-p">After the credit check, an adviser from a Business Support Partner reviews your documents with you before a decision. Start Up Loans offers a free Excel template covering the cash flow forecast, personal survival budget and business plan. Start there.</p>
+</div>
+
+<!-- ─── SECTION 2 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Five steps where AI earns its keep</h2>
+  <p class="ob-section-sub">Structure, checking and practice, not making things up.</p>
+
+  <p class="ob-p">1. Structure the plan. Paste the template headings into an AI assistant and let it interview you about customers, pricing and competitors.</p>
+  <p class="ob-p">2. Check the forecast. Build it with your own numbers, then ask AI to spot missing costs (insurance, software, fuel) and months where cash dips.</p>
+  <p class="ob-p">3. Stress-test it. Ask: 'What would a sceptical lender question here? Show me this with sales 30% lower.'</p>
+  <p class="ob-p">4. Build the personal budget. AI can sort spending into categories, but type in totals rather than pasting statements with account numbers.</p>
+  <p class="ob-p">5. Rehearse. Ask AI to play your adviser and grill you on repayments.</p>
+  <p class="ob-p">Picture a mobile dog groomer asking for £9,000 for a converted van. At 7.5% over five years that's roughly £180 a month, about £10,800 in total (confirm the exact figure with your adviser). If the forecast can't show £180 spare in a quiet February, better to find out now.</p>
+</div>
+
+<!-- ─── SECTION 3 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">The line AI must not cross</h2>
+  <p class="ob-section-sub">Every number and personal detail has to be yours and true.</p>
+
+  <p class="ob-p">Your adviser compares your personal budget with your bank statements and asks where each figure came from. AI is great at making invented numbers look plausible, which is exactly the problem. Use it for clarity and challenge, never as the source of your figures.</p>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions founders ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Can I get ChatGPT to write my whole business plan?</p>
+    <p class="ob-faq-a">Use it to structure and tidy, not to supply your facts. Your adviser will ask about every number, and one you can't explain does more harm than a gap.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What interest rate will I pay?</p>
+    <p class="ob-faq-a">New loans since 6 April 2026 carry a fixed 7.5% a year; earlier loans keep their original rate. Check startuploans.co.uk before you apply.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is it safe to put my bank details into an AI tool?</p>
+    <p class="ob-faq-a">Strip out account numbers, sort codes and anything identifying, or just give it category totals. It doesn't need raw statements to help.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What happens if I'm turned down?</p>
+    <p class="ob-faq-a">You have 30 days to appeal, or you can reapply after six months. Ask AI to turn the feedback into a fix list.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>For a new founder, the year of free mentoring can be worth as much as the money. It's also personal borrowing, so you repay it whatever happens to the business. Using AI to tighten the plan and test the forecast means a smoother application, a better adviser conversation and a loan you can actually afford.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, download the free Start Up Loans template, fill in the cash flow tab with your own best-guess numbers, then ask an AI assistant to act as a sceptical adviser and list the ten questions it would ask about your figures.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more AI tips like this before you launch?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Want to go further? Read about <a class="ob-link" href="#/articles/write-business-plan-with-ai">writing a business plan with AI</a>, or <a class="ob-link" href="#/articles/cash-flow-forecast-with-ai-before-you-launch">building a cash flow forecast with AI before you launch</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.gov.uk/apply-start-up-loan" target="_blank" rel="noopener noreferrer">GOV.UK: Apply for a Start Up Loan for your business</a>; <a href="https://www.startuploans.co.uk/support-and-guidance/frequently-asked-questions/changes-to-interest-rate-and-eligibility" target="_blank" rel="noopener noreferrer">Start Up Loans: Interest rate and eligibility changes from 6 April 2026</a>; <a href="https://www.business.gov.uk/support/funding-for-business/applying-for-start-up-loan" target="_blank" rel="noopener noreferrer">Business.gov.uk: Applying for a Start Up Loan</a>; <a href="https://www.startuploans.co.uk/cash-flow-forecast-template" target="_blank" rel="noopener noreferrer">Start Up Loans: Cash flow forecast template</a>.</p>
