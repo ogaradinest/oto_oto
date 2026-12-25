@@ -1,0 +1,188 @@
+<!--
+title: The foreign enquiries you ignore could be your next export order
+tags: AI Implementation, AI for Marketing & Sales
+date: 2026-12-19
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: 76% of online shoppers prefer to buy with information in their own language, which is exactly why the foreign-language enquiries in your inbox deserve better than silence.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">An email lands in German. Then one in Polish, asking for a datasheet you only have in English. Nobody in the workshop speaks either, so it goes in the "deal with later" folder, and later never comes. If that sounds familiar, you're leaving orders on the table, and AI translation is now good enough to change it.</p>
+
+<div class="ob-callout">
+  <p>40% of online shoppers say they will never buy from websites in other languages, according to CSA Research.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">18%</div>
+    <div class="ob-stat-label">of UK SME employers exported goods or services in the last 12 months, rising to 45% among manufacturers (DBT Longitudinal Small Business Survey 2025)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">81%</div>
+    <div class="ob-stat-label">of UK SME exporters sold to EU countries (DBT Longitudinal Small Business Survey 2025)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">76%</div>
+    <div class="ob-stat-label">of online shoppers prefer to buy products with information in their native language (CSA Research, Can't Read, Won't Buy)</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Before: the enquiries nobody answered</h2>
+  <p class="ob-section-sub">A good product, stuck behind a language wall</p>
+
+  <p class="ob-p">Picture a 12-person firm in the Midlands machining specialist stainless fittings for food processing lines. It gets around four overseas enquiries a month, mostly German, French and Polish. Replies take a week in stilted English, if they happen at all. Over a year, that's nearly 50 leads and almost no orders.</p>
+  <p class="ob-p">They're not unusual. In a DBT survey of businesses turning over £500,000 or more, almost one in five had never exported but believed they could.</p>
+</div>
+
+<!-- ─── SECTION 2 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">After: a same-day reply in the buyer's language</h2>
+  <p class="ob-section-sub">Three jobs handed to AI, one kept for people</p>
+
+  <p class="ob-p">The office manager now runs each enquiry through a translation tool such as DeepL, Google Translate or ChatGPT, drafts a reply in English and sends it back translated, usually the same day. They built a short glossary of part names so terms stay consistent.</p>
+  <p class="ob-p">Next, they translated six product datasheets and four key web pages into German and French. DeepL can translate Word, PowerPoint and PDF files while keeping the layout, and its Pro plans delete your data after translation. A freelance native speaker checked the datasheets for about £400.</p>
+  <p class="ob-p">Nine months on, five of 31 enquiries have turned into orders worth roughly £85,000, from a market they used to ignore.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Same-day replies</span>
+    <span class="ob-badge">Translated datasheets</span>
+    <span class="ob-badge">Localised web pages</span>
+    <span class="ob-badge">Shared glossary</span>
+    <span class="ob-badge">Native check on legal</span>
+  </div>
+</div>
+
+<!-- ─── SECTION 3 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Where a human still signs off</h2>
+  <p class="ob-section-sub">Machine translation drafts, people approve</p>
+
+  <p class="ob-p">Contracts, terms of sale, safety instructions and anything legal go to a qualified native speaker, every time. A mistranslated torque setting or liability clause costs far more than a translator's invoice. Keep confidential drawings out of free tools, too.</p>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is AI translation accurate enough for technical enquiries?</p>
+    <p class="ob-faq-a">For understanding an enquiry and drafting a reply, usually yes, especially with a glossary. For specs that go into a contract, get a native speaker to check.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Which tool should I start with?</p>
+    <p class="ob-faq-a">Run the same real enquiry and reply through DeepL, Google Translate and ChatGPT. If you can, ask a native-speaking contact which version reads best.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will overseas buyers mind a machine-translated reply?</p>
+    <p class="ob-faq-a">Most would rather get a fast reply in their language than a slow one in English. Be honest if asked, and keep sentences short so the translation stays clean.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is it safe to paste customer documents in?</p>
+    <p class="ob-faq-a">Not into free consumer tools. Use a paid business plan with clear data handling, and keep confidential drawings out unless the terms cover them.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>Small manufacturers often have exactly what overseas buyers want but no languages team. Most UK SME exporters already sell into the EU, and AI translation removes the cost that kept many from even replying. A few hundred pounds of native-speaker checks on the documents that matter is the safety net.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, dig out the last three foreign-language enquiries you ignored, translate them with a free AI tool, and send a short, translated reply to each, offering an English or translated datasheet.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more practical AI ideas for your business?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Want to go further? Read about <a class="ob-link" href="#/articles/ai-quality-control-small-manufacturer-case-study">how a small workshop used AI for quality control</a>, or <a class="ob-link" href="#/articles/is-ai-safe-for-business-data">keeping business data safe in AI tools</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.gov.uk/government/statistics/small-business-survey-2025-businesses-with-employees/longitudinal-small-business-survey-2025-sme-employers-businesses-with-1-to-249-employees" target="_blank" rel="noopener noreferrer">GOV.UK (DBT): Longitudinal Small Business Survey 2025, SME employers</a>; <a href="https://www.gov.uk/government/statistics/dbt-national-survey-of-registered-businesses-exporting-behaviours-attitudes-and-needs-2025/dbt-national-survey-of-registered-businesses-exporting-behaviours-attitudes-and-needs-2025-executive-summary" target="_blank" rel="noopener noreferrer">GOV.UK (DBT): National survey of registered businesses' exporting behaviours, attitudes and needs 2025</a>; <a href="https://csa-research.com/blogs-events/csa-in-the-media/press-releases/consumers-prefer-their-own-language" target="_blank" rel="noopener noreferrer">CSA Research: Consumers prefer their own language (press release)</a>; <a href="https://deepl.com/en/features/document-translation" target="_blank" rel="noopener noreferrer">DeepL: Document translation</a>.</p>
