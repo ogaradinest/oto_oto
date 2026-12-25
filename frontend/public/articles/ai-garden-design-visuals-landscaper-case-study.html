@@ -1,0 +1,179 @@
+<!--
+title: Show customers their new garden before you dig and win the quote
+tags: AI for Marketing & Sales, AI Implementation
+date: 2026-12-23
+image: https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80
+excerpt: 72% of renovating UK homeowners upgraded their outdoor space in 2025, and the landscaper who helps them picture the result first is the one who gets the yes.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">You've walked the garden, measured up, nodded at the Pinterest board and sent a tidy quote. Then silence. Or three rounds of 'could we see it with the patio on the other side?'. Usually it isn't your price. Most people just can't picture a finished garden from a sketch and a list of materials.</p>
+
+<div class="ob-callout">
+  <p>With 38% of renovating homeowners going over their initial budget, a pretty picture you can't build for the quoted price is a liability, not a sales tool.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">72%</div>
+    <div class="ob-stat-label">of renovating UK homeowners took on outdoor upgrades in 2025 (2026 UK Houzz &amp; Home Study, via KBBFocus)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">38%</div>
+    <div class="ob-stat-label">of homeowners renovating in 2025 went over their initial budget (2026 UK Houzz &amp; Home Study, via KBBFocus)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">42%</div>
+    <div class="ob-stat-label">of construction firms using AI use it for quotes, estimates and tenders (FMB and CIOB State of Trade survey, H1 2026)</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Before: good work, slow yeses</h2>
+  <p class="ob-section-sub">Picture a small firm losing jobs to imagination, not price.</p>
+
+  <p class="ob-p">Picture a landscaping firm run by two partners and a labourer. They send about 20 quotes a month and win 6, with an average job around £8,000. The ones they lose rarely go cheaper. They go quiet, because the customer couldn't see what £8,000 would look like.</p>
+  <p class="ob-p">The wins aren't smooth either. A typical patio and planting job goes through three redesign rounds by email, each eating a partner's evening.</p>
+</div>
+
+<!-- ─── SECTION 2 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">After: a concept image before they leave</h2>
+  <p class="ob-section-sub">One phone photo, one prompt, two options on the tablet.</p>
+
+  <p class="ob-p">Now the partner takes a photo from the back door during the visit and uploads it to an AI image tool in the van. ChatGPT, for example, lets you upload an existing image and describe the changes you want. The prompt is specific: keep the house and fences exactly as they are, replace the lawn with a grey porcelain patio about four metres deep, add a raised sleeper bed along the left fence.</p>
+  <p class="ob-p">The customer gets two versions that evening with the quote. In this illustrative case, three months later the firm wins 8 quotes in 20 instead of 6, and most jobs settle in one design round, not three. That's roughly £16,000 more work a month from the same visits.</p>
+  <p class="ob-p">The honest bit: these are concepts, not engineering drawings. AI tools happily change the brick colour, shrink the shed or show plants at ten years' growth. Levels, drainage and retaining walls still need a proper measured plan.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Only show what you've priced</span>
+    <span class="ob-badge">Label it 'concept, not to scale'</span>
+    <span class="ob-badge">Match materials to the quote</span>
+    <span class="ob-badge">Ask before uploading photos</span>
+  </div>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I need expensive design software for this?</p>
+    <p class="ob-faq-a">Not for quick concepts. A general AI assistant that edits uploaded photos is enough to start, and ChatGPT includes image creation on all its plans in supported countries, with limits by plan. Keep proper plans for anything structural.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Won't customers feel misled if the finished garden looks different?</p>
+    <p class="ob-faq-a">Only if you oversell. Label every image as a concept, explain what will differ (plant size in year one, the exact paving shade) and make sure everything shown is on the quote.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How much time does it add to each quote?</p>
+    <p class="ob-faq-a">Less than one redesign round, once you've saved a few prompts that suit your usual jobs. The first few take longer while you learn.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Can I use the images on my website?</p>
+    <p class="ob-faq-a">Ask the customer first, because it's their home. Say they're concepts, then swap in real photos once the job is done.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>Small landscaping firms don't have a design studio or showroom, yet customers compare them with bigger outfits that send glossy 3D plans. A phone photo and a well-written prompt close much of that gap for the price of a subscription. Competitors are moving too: 42% of AI-using construction firms already apply it to quoting. The winners will be the firms whose pictures match what they actually build and charge for.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, take the site photos from your last three stalled quotes and make one concept image for each, using only the materials you priced. Send the best one to the customer with a short note and see who replies.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more practical AI ideas for your business?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Want to go further? Read about <a class="ob-link" href="#/articles/ai-quoting-cut-trade-firm-admin-time">how one trade firm cut its quoting time with AI</a>, or <a class="ob-link" href="#/articles/ai-construction-estimating-free-tools-scope">where free AI tools actually help a construction business</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://kbbfocus.com/news/6238-latest-study-from-houzz-finds-homeowners-plan-to-stay-in-their-forever-homes" target="_blank" rel="noopener noreferrer">KBBFocus: Latest study from Houzz finds homeowners plan to stay in their 'forever homes' (2026 UK Houzz &amp; Home Study)</a>; <a href="https://www.fmb.org.uk/resource/state-of-trade-h1-2026-skills-rising-costs-and-ai-adoption.html" target="_blank" rel="noopener noreferrer">Federation of Master Builders: State of Trade H1 2026, skills, rising costs and AI adoption</a>; <a href="https://help.openai.com/en/articles/11084440-images-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI Help Center: Images in ChatGPT</a>.</p>
