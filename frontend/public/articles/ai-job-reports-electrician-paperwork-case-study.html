@@ -1,0 +1,186 @@
+<!--
+title: Voice notes and AI could end an electrician's evening paperwork
+tags: AI Implementation, AI Technology
+date: 2026-12-15
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: Almost half of UK tradespeople do their admin in the evening, so here's how a small electrical firm could turn site voice notes into finished job reports instead.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">You've finished a consumer unit swap, there are two more jobs on the list, and the paperwork is waiting for you after tea: what you did, what you found, what the customer needs to know, what goes on the invoice. None of it is hard. It's just relentless, and it lands at the worst time of day.</p>
+
+<div class="ob-callout">
+  <p>Only 13% of UK construction businesses reported using AI in June 2026, yet office admin is the most common job it does for the builders who use it.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">49%</div>
+    <div class="ob-stat-label">of tradespeople do their admin in the evening, covering accounts, health and safety and VAT (Screwfix, Voice of the Trade 2025)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">13%</div>
+    <div class="ob-stat-label">of UK construction businesses reported using any AI in June 2026 (ONS, Artificial intelligence in UK businesses)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">80%</div>
+    <div class="ob-stat-label">of construction SMEs using AI use it for office and admin tasks (FMB and CIOB, State of Trade H1 2026)</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Before: three electricians, one kitchen table</h2>
+  <p class="ob-section-sub">The owner rebuilds every job from memory at night.</p>
+
+  <p class="ob-p">Picture a small electrical contractor with three electricians, each doing three jobs a day. Every job needs a short report for the file, a note for the customer and a line or two for the invoice. At around 10 minutes per job, that's 90 minutes of typing every evening for the owner, usually pieced together from photos and half-remembered conversations.</p>
+</div>
+
+<!-- ─── SECTION 2 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">After: talk in the van, review at the kettle</h2>
+  <p class="ob-section-sub">Voice notes go in, drafts come out, a person signs off.</p>
+
+  <p class="ob-p">At the end of each job, the electrician records a one-minute voice note in the van: work done, parts used, anything found, what was advised. The transcript goes into the AI assistant the firm already pays for, with a saved prompt that turns it into three drafts: a job report, a plain-English summary for the customer and invoice notes listing labour and materials.</p>
+  <p class="ob-p">The owner's job changes from writing to checking. At two or three minutes per draft set, nine jobs take under half an hour instead of 90 minutes. Across a five-day week, that's roughly five hours back.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Voice note in the van</span>
+    <span class="ob-badge">AI drafts the job report</span>
+    <span class="ob-badge">Customer summary</span>
+    <span class="ob-badge">Invoice notes</span>
+    <span class="ob-badge">Owner checks and sends</span>
+  </div>
+</div>
+
+<!-- ─── SECTION 3 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What AI must not touch</h2>
+  <p class="ob-section-sub">Certificates stay with the qualified electrician.</p>
+
+  <p class="ob-p">Formal certification is different. Government guidance for rented homes says installations must be inspected and tested by a qualified, competent person, who provides the report (usually an EICR). The test results and signature come from that electrician, not a chatbot. Keep certificates in your normal software and let AI draft only the admin around them, like the covering email, checked against the certificate before it's sent.</p>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Can AI fill in my EICR for me?</p>
+    <p class="ob-faq-a">No. The inspection, test results and sign-off have to come from a qualified, competent person. AI can only draft the admin around it.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I need special software for the voice notes?</p>
+    <p class="ob-faq-a">Start with your phone's voice recorder and the AI assistant you already pay for. Buy a dedicated tool only once the routine sticks.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will customers mind an AI-drafted summary?</p>
+    <p class="ob-faq-a">What they notice is speed and accuracy. Send it the same day, checked by the electrician who did the job.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How long does it take to set up?</p>
+    <p class="ob-faq-a">An afternoon. Write one saved prompt per document, test it on last week's jobs and tweak until the drafts need only light edits.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>In a three-person firm, the owner usually is the office. Every evening spent typing reports is time not spent quoting, chasing invoices or with the family. Construction is still early on AI, so a small firm that sorts its routine admin now can reply faster and look more organised than bigger rivals. The cost is small: a voice note habit, a few saved prompts and an AI subscription you may already have. Check your tool's business settings before you feed it customer details.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>After your next job this week, record a 60-second voice note covering what you did, found and advised. Paste the transcript into your AI assistant with the prompt "Turn this into a job report, a customer summary and invoice notes", then compare the drafts with what you'd have typed.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more practical AI ideas for your business?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Want to go further? Read about <a class="ob-link" href="#/articles/ai-quoting-cut-trade-firm-admin-time">how one trade firm cut its quoting time with AI</a>, or <a class="ob-link" href="#/articles/automated-invoice-chasing-get-paid-weeks-earlier">letting AI chase your unpaid invoices</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://media.screwfix.com/is/content/ae235/PDF_Download/voice_of_the_trade_manifesto_2025.pdf" target="_blank" rel="noopener noreferrer">Screwfix: Voice of the Trade Manifesto 2025</a>; <a href="https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/articles/artificialintelligenceinukbusinesses/2023to2026" target="_blank" rel="noopener noreferrer">ONS: Artificial intelligence in UK businesses, 2023 to 2026</a>; <a href="https://www.fmb.org.uk/resource/state-of-trade-h1-2026-skills-rising-costs-and-ai-adoption.html" target="_blank" rel="noopener noreferrer">FMB: State of Trade H1 2026, skills, rising costs and AI adoption</a>; <a href="https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance" target="_blank" rel="noopener noreferrer">GOV.UK: Electrical safety standards in the private and social rented sectors guidance</a>.</p>
