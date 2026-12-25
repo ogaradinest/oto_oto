@@ -1,0 +1,187 @@
+<!--
+title: Ask your books a question in plain English with Xero JAX
+tags: AI Technology, AI Implementation
+date: 2026-12-18
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: A further 970,000 sole traders and landlords must use Making Tax Digital from April 2027, and Xero's AI assistant JAX is built to make that first year of bookkeeping far less painful.
+author: cristian
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">You started the business to do the work, not to stare at bank lines on a Sunday night. Yet here you are, matching a £14.99 subscription to a receipt you can't find and wondering whether that client ever paid. If you use Xero, or you're choosing accounting software now, its built-in AI assistant JAX deserves ten minutes of your time.</p>
+
+<div class="ob-callout">
+  <p>Leaders of the smallest UK businesses and sole traders spend less than half their working week, 46%, on their actual core job, according to Xero research.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">970,000</div>
+    <div class="ob-stat-label">more sole traders and landlords who must use Making Tax Digital for Income Tax from April 2027 (HMRC, GOV.UK)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">£30,000</div>
+    <div class="ob-stat-label">qualifying income above which MTD for Income Tax applies from April 2027, dropping to £20,000 from April 2028 (HMRC, GOV.UK)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">46%</div>
+    <div class="ob-stat-label">of the working week that leaders of the smallest UK businesses and sole traders spend on their core job (Xero research with Opinium)</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What JAX actually does</h2>
+  <p class="ob-section-sub">An assistant inside Xero you talk to in normal sentences</p>
+
+  <p class="ob-p">JAX stands for Just Ask Xero. You type questions the way you'd text an accountant friend, such as "What was my total income in the last six months?", and it answers with charts and tables from your own Xero data. It also does admin, like creating an invoice based on the last quote you sent a client.</p>
+  <p class="ob-p">On the Grow plan (£39 a month excl. VAT) and above, JAX automatically categorises and matches high-confidence bank transactions, so reconciliation becomes reviewing rather than typing. On the £18 Ignite plan, automatic matching is an optional extra. Xero says JAX chat is currently included for all subscribers at no additional charge, though pricing could change.</p>
+  <p class="ob-p">In July 2026 Xero announced more, including Payment Follow Ups for late payers and Bill Protection, which flags odd amounts or altered bank details. Some were in beta or "coming soon", so check what's live on your account.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Plain-English questions</span>
+    <span class="ob-badge">Invoices from quotes</span>
+    <span class="ob-badge">Bank matching</span>
+    <span class="ob-badge">Cash flow ideas</span>
+  </div>
+</div>
+
+<!-- ─── SECTION 2 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Where it fits with Making Tax Digital</h2>
+  <p class="ob-section-sub">Tidy records all year make quarterly updates painless</p>
+
+  <p class="ob-p">MTD for Income Tax means digital records, compatible software and quarterly summaries to HMRC. JAX won't make tax decisions, but matched transactions all year turn each update into a quick check, not a lost weekend.</p>
+  <p class="ob-p">Picture a mobile dog groomer in her first full year, sending about 25 invoices a month. She used to spend two hours every Sunday matching transactions. Now she reviews JAX's matches in 15 minutes and asks it what came in last month before planning her week. That's roughly 90 hours a year back.</p>
+</div>
+
+<!-- ─── SECTION 3 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What it won't do</h2>
+  <p class="ob-section-sub">Keep your accountant for the judgement calls</p>
+
+  <p class="ob-p">JAX works from your data, and you're expected to review what it produces. It won't decide when to register for VAT, how to pay yourself tax-efficiently, or which expenses HMRC will accept. Xero also sends data to third-party AI providers, which it says don't use it for training. Let JAX handle the grind and an accountant the decisions.</p>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions founders ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I pay extra for JAX?</p>
+    <p class="ob-faq-a">Not right now. Xero says JAX chat is available to all subscribers and users at no additional charge, but that could change. Automatic bank matching comes with Grow and above.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is JAX available in the UK?</p>
+    <p class="ob-faq-a">Yes, it's on Xero's UK plans. Some features announced in 2026 are still rolling out, so check your own account.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Can JAX replace my accountant?</p>
+    <p class="ob-faq-a">No. It handles routine bookkeeping and answers questions about your numbers. Tax judgement and planning still need a qualified human.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">When do I need MTD for Income Tax?</p>
+    <p class="ob-faq-a">Over £50,000 of qualifying income meant April 2026. Over £30,000 means April 2027, and the threshold falls to £20,000 from April 2028.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>For a new founder, every hour of admin is an hour not selling. Getting reconciliation and invoicing down to a short weekly review, before your first MTD deadline arrives, protects your time and your cash.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>If you're on Xero, open JAX this week, ask it for your total income last quarter and your biggest expense category, have it draft one invoice from a recent quote, then check whether your plan includes automatic bank matching.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more AI tips like this before you launch?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Want to go further? Read about <a class="ob-link" href="#/articles/ai-bookkeeping-setup-before-mtd">setting up AI bookkeeping before Making Tax Digital</a>, or <a class="ob-link" href="#/articles/ai-accounting-small-practice-guide">why AI changes bookkeeping but not accounting judgement</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.xero.com/uk/ai-in-accounting/jax/" target="_blank" rel="noopener noreferrer">Xero UK: JAX, AI in accounting</a>; <a href="https://www.xero.com/uk/media-releases/xero-announces-new-ai-innovations-xerocon-london/" target="_blank" rel="noopener noreferrer">Xero UK media release: new AI innovations at Xerocon London (July 2026)</a>; <a href="https://www.gov.uk/government/news/one-year-until-making-tax-digital-for-income-tax-launches" target="_blank" rel="noopener noreferrer">GOV.UK: One year until Making Tax Digital for Income Tax launches</a>; <a href="https://www.xero.com/uk/media-releases/sme-fallacy-research-uk/" target="_blank" rel="noopener noreferrer">Xero UK media release: £61,000 a year, the cost of small business owners doing it all</a>.</p>
