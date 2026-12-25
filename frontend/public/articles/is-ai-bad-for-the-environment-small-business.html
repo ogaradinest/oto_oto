@@ -1,0 +1,187 @@
+<!--
+title: Is your firm's AI habit really hurting the planet?
+tags: AI Technology, AI Governance
+date: 2026-12-21
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: Google says its median Gemini text prompt uses 0.24 watt-hours, so is your firm's AI habit really an environmental problem?
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">You've started using AI for emails, quotes and the odd social post. Then someone at a networking breakfast tells you every ChatGPT question is quietly cooking the planet, and now you feel guilty. Fair enough, you care. So let's look at the actual numbers, the real concerns and what's worth changing.</p>
+
+<div class="ob-callout">
+  <p>The IEA expects data centre electricity use to roughly double from 485 TWh in 2025 to 950 TWh in 2030, so the industry-level worry is real.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">0.24 Wh</div>
+    <div class="ob-stat-label">energy for a median Gemini text prompt, which Google says is like watching TV for under nine seconds (Google, August 2025)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">950 TWh</div>
+    <div class="ob-stat-label">projected global data centre electricity use in 2030, about 3% of world demand (IEA)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">&lt;1%</div>
+    <div class="ob-stat-label">estimated share of public water supply used by data centres nationally, though one site can matter locally (Environment Agency)</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What one prompt actually uses</h2>
+  <p class="ob-section-sub">The providers' own figures are small, with caveats</p>
+
+  <p class="ob-p">In August 2025 Google said its median Gemini text prompt uses 0.24 watt-hours and 0.26 millilitres of water, about five drops. Sam Altman put an average ChatGPT query at about 0.34 watt-hours, roughly what an oven uses in a little over a second.</p>
+  <p class="ob-p">Two caveats. Neither figure is independently verified, and neither includes training the models. And the IEA says video generation, reasoning and agentic tasks can use hundreds or thousands of times more energy per query than simple text.</p>
+  <p class="ob-p">Picture a five-person office where everyone sends 30 text prompts a working day. That's about 37,500 prompts a year, or roughly 9 kWh at Google's median figure. By Google's own TV comparison, that's under 100 hours of telly across the whole year.</p>
+</div>
+
+<!-- ─── SECTION 2 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Where the real concern sits</h2>
+  <p class="ob-section-sub">Fast growth overall, water pressure locally</p>
+
+  <p class="ob-p">The worry isn't made up, it's just at a different scale. Data centre demand is growing fast, and the IEA notes some new US projects are powered by onsite gas. Water is a local story: the national share is small, but hybrid cooling draws water on the hottest days, exactly when everyone else's demand peaks too.</p>
+  <p class="ob-p">Your firm's prompts are a tiny slice. What matters more is how providers power and cool their data centres.</p>
+</div>
+
+<!-- ─── SECTION 3 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Habits that cut waste without cutting value</h2>
+  <p class="ob-section-sub">Mostly common sense</p>
+
+  <p class="ob-p">Write one clear prompt instead of regenerating ten times. Use a smaller, faster model for simple jobs like rewording an email, and save reasoning modes and video for work that needs them. When choosing a provider, check whether it publishes an environmental report and renewable energy targets.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Write one clear prompt</span>
+    <span class="ob-badge">Smaller models for simple tasks</span>
+    <span class="ob-badge">Save video for real needs</span>
+    <span class="ob-badge">Check provider energy reports</span>
+  </div>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is one AI prompt as bad as people say?</p>
+    <p class="ob-faq-a">For simple text, the published figures are small: under nine seconds of TV per prompt, by Google's numbers. Video and reasoning tasks use far more.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Should my business stop using AI to be greener?</p>
+    <p class="ob-faq-a">Probably not. For typical text use your share is small. Sensible habits and a provider that reports its impact do more good.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What about the energy used to train the models?</p>
+    <p class="ob-faq-a">That's a separate cost the per-prompt figures leave out. It's mainly an industry and policy question rather than something you control day to day.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How do I explain our AI use to eco-conscious customers?</p>
+    <p class="ob-faq-a">Be honest and specific about what you use it for and the habits you follow. Don't call it 'green' unless you can prove it.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>When a customer or bigger client asks about your footprint, you don't need to pretend AI is impact-free, or apologise for using it. Knowing the real numbers lets you answer honestly, set a sensible usage policy and focus your green effort where it counts.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, add three lines to your AI usage policy: write a clear prompt before regenerating, use a smaller model for routine tasks, and keep video and reasoning modes for jobs that genuinely need them.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more practical AI ideas for your business?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Want to go further? Read about <a class="ob-link" href="#/articles/ai-usage-policy-staff-template">a simple AI usage policy for your staff</a>, or <a class="ob-link" href="#/articles/ai-ethics-framework-small-business">a one-page AI ethics framework for small firms</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference" target="_blank" rel="noopener noreferrer">Google Cloud: Measuring the environmental impact of AI inference (August 2025)</a>; <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary" target="_blank" rel="noopener noreferrer">IEA: Key Questions on Energy and AI, executive summary (2026)</a>; <a href="https://committees.parliament.uk/writtenevidence/170495/html" target="_blank" rel="noopener noreferrer">Environment Agency written evidence (DCU0093) to the Environmental Audit Committee, UK Parliament</a>; <a href="https://www.datacenterdynamics.com/en/news/sam-altman-chatgpt-queries-consume-034-watt-hours-of-electricity-and-0000085-gallons-of-water/" target="_blank" rel="noopener noreferrer">DCD: Sam Altman says ChatGPT queries consume 0.34 watt-hours of electricity</a>.</p>
