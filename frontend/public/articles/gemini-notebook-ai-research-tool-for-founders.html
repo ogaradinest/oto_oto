@@ -1,0 +1,175 @@
+<!--
+title: Turn forty open tabs into cited answers with Gemini Notebook
+tags: AI Technology, AI Strategy
+date: 2026-12-10
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: Nearly half of first-time founders skip market research entirely, and Google's newly renamed Gemini Notebook (formerly NotebookLM) is the free AI tool built to fix exactly that gap.
+author: cristian
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">If you're building something from scratch, you've probably got a browser with forty tabs open: competitor pricing pages, a council business rates PDF, three YouTube videos about your market, a Google Doc of customer interview notes you keep meaning to go back through. None of it is organised. None of it talks to any of the other bits. And every week you don't turn that pile into a decision is a week you're flying on instinct instead of evidence.</p>
+
+<div class="ob-callout">
+  <p>46% of first-time founders in London launch without doing any market research at all, not because the idea doesn't matter to them, but because research takes hours they don't have.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">46%</div>
+    <div class="ob-stat-label">of early-stage founders in London launch without doing any market research (Grow London Local survey)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">32%</div>
+    <div class="ob-stat-label">of UK businesses were using AI by 2026, up from just 16% a year before (UK Government AI Adoption Survey 2026)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">30M+</div>
+    <div class="ob-stat-label">people now use Google's Gemini Notebook, the tool formerly called NotebookLM, to make sense of messy source material (Google)</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1: WHAT IT IS ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What Gemini Notebook actually is</h2>
+  <p class="ob-section-sub">Formerly NotebookLM, Google's research tool reads your sources so you don't have to</p>
+
+  <p class="ob-p">Google renamed NotebookLM to Gemini Notebook back in July, so don't panic if you've seen both names floating around, it's the same tool. You drop in your own material, PDFs, websites, Google Docs, YouTube videos, even voice memos, and it reads the lot.</p>
+  <p class="ob-p">Then you ask it questions. Not generic ones a chatbot would guess at, questions about your own sources specifically, and it answers with a citation pointing back to the exact page or paragraph it pulled from. That's the part that matters: it won't invent a competitor's pricing model, it'll tell you exactly where it found the number, or tell you plainly that it isn't in your sources at all.</p>
+  <p class="ob-p">Picture a first-time founder prepping to launch a subscription coffee box. Instead of rereading twelve competitor websites and three market reports over a weekend, she drops them all into one notebook and asks: 'what price points are competitors using, and what do they include at each tier?' Ten minutes later she has an answer with citations attached, not a weekend lost to tab-switching.</p>
+</div>
+
+<!-- ─── SECTION 2: GETTING STARTED ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Getting started without the overwhelm</h2>
+  <p class="ob-section-sub">It's free to try, and most of what a founder needs doesn't cost a thing</p>
+
+  <p class="ob-p">There's a free tier that's plenty for a first notebook. Gemini Notebook Plus, with higher usage limits and a few extra features, comes bundled into qualifying Google Workspace Business and Enterprise plans, so if your business already pays for Workspace, check before you pay twice.</p>
+  <p class="ob-p">It also now shows up inside the main Gemini app and in Google Search's AI Mode, so research you've already organised follows you around instead of staying locked in one tab.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Free tier: available to anyone</span>
+    <span class="ob-badge">Plus: bundled with qualifying Workspace plans</span>
+    <span class="ob-badge">Also in: Gemini app, Search AI Mode</span>
+  </div>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions founders ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is Gemini Notebook the same thing as NotebookLM?</p>
+    <p class="ob-faq-a">Yes. Google renamed it in July 2026. Same tool, same features, new name, so ignore older guides that still call it NotebookLM.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I need a paid Google Workspace plan to use it?</p>
+    <p class="ob-faq-a">No. There's a free tier that covers most first-time research. The Plus tier, with more notebooks and higher limits, is included with some paid Workspace plans.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will it make things up like a normal chatbot?</p>
+    <p class="ob-faq-a">It's built to answer only from the sources you upload, with a citation back to where it found each fact, which makes it noticeably more reliable for research than a general-purpose AI chat.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What can I actually upload?</p>
+    <p class="ob-faq-a">PDFs, Google Docs and Slides, websites, YouTube videos, audio recordings and plain text, pretty much anything you'd otherwise have to read yourself.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>For someone building a business before it exists, the constraint usually isn't ambition, it's hours in the day. Grow London Local's survey found that half of early founders skip a business plan entirely and nearly half skip market research, and the honest reason is rarely laziness, it's that proper research takes a weekend you don't have between a day job and a launch date. A tool that turns a pile of PDFs and tabs into a five-minute, cited answer doesn't replace the thinking, it just gives you back the time to do it.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, pick one question about your market you've been avoiding (who's actually charging what, what your first ten customers said in interviews, whatever it is), drop five or six sources into a free Gemini Notebook, and ask it directly before you spend another evening reading tabs instead.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more AI tools worth knowing before you launch?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Once your sources are in one place, put them to work on <a class="ob-link" href="#/articles/ai-competitor-analysis-before-you-launch">competitor analysis with AI</a> before you set your prices.</p>
+
+<p class="ob-sources">Sources: <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/" target="_blank" rel="noopener noreferrer">Google, NotebookLM is now Gemini Notebook</a>; <a href="https://www.gov.uk/government/publications/ai-adoption-survey-2026/ai-adoption-survey-report-2026-executive-summary" target="_blank" rel="noopener noreferrer">UK Government, AI Adoption Survey 2026</a>; <a href="https://uk.entrepreneur.com/?p=3242" target="_blank" rel="noopener noreferrer">Grow London Local survey, via UK Entrepreneur</a>.</p>
