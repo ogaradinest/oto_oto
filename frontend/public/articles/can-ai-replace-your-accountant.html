@@ -1,0 +1,185 @@
+<!--
+title: AI can tidy your books, but it can't stand next to you with HMRC
+tags: AI Strategy, AI Implementation
+date: 2026-12-25
+image: https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80
+excerpt: 70% of UK SMEs say they often act on AI financial advice before checking with their accountant, which is how a free answer turns into an expensive tax bill.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">It's 10pm, you want to know if you can claim the van, and a chatbot gives you a confident answer in four seconds. Your accountant charges for the call and replies on Thursday. So it's a fair question: if the bookkeeping app sorts your transactions and AI answers tax questions, why are you still paying an accountant?</p>
+
+<div class="ob-callout">
+  <p>Seven in ten UK SMEs act on AI financial advice before checking with their accountant, but the chatbot won't be the one answering HMRC's letter.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">70%</div>
+    <div class="ob-stat-label">of UK SMEs often or always act on AI financial, tax or business advice before checking with their accountant (Ravical survey of 500 UK SMEs, 2026)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">24%</div>
+    <div class="ob-stat-label">higher median profit margin for employing small businesses with an accountant or bookkeeper, 10.33% against 8.32% (Xero data, November 2026)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">£30,000</div>
+    <div class="ob-stat-label">qualifying income above which sole traders and landlords must use Making Tax Digital for Income Tax from 6 April 2027 (HMRC)</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What AI genuinely does well now</h2>
+  <p class="ob-section-sub">The routine stuff is largely handled.</p>
+
+  <p class="ob-p">Modern bookkeeping tools categorise bank transactions, read receipts, match payments to invoices and flag duplicates. Chat tools explain jargon, draft a summary of your month and help you word a question. One in five UK sole traders already use AI regularly for tax and accounting support, according to a Starling Bank survey of 1,000 sole traders in March 2026.</p>
+  <p class="ob-p">That's real work your accountant used to bill for. It should be cheaper now.</p>
+</div>
+
+<!-- ─── SECTION 2 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What still needs a qualified human</h2>
+  <p class="ob-section-sub">Judgement, planning and accountability don't automate.</p>
+
+  <p class="ob-p">Grey areas are where money is won or lost: is that laptop a capital purchase, how much of your home counts, should you take salary or dividends this year? AI answers from what you typed, not from your full picture, and it can be confidently wrong. It also can't act as your agent with HMRC, sit with you through an enquiry or put its professional name to your accounts. If the advice is wrong, the liability sits with you.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Tax planning</span>
+    <span class="ob-badge">HMRC enquiries</span>
+    <span class="ob-badge">Grey-area judgement</span>
+    <span class="ob-badge">Sign-off and accountability</span>
+  </div>
+</div>
+
+<!-- ─── SECTION 3 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Use AI to make your accountant cheaper</h2>
+  <p class="ob-section-sub">Hand over clean records and sharp questions.</p>
+
+  <p class="ob-p">Take a self-employed decorator with £45,000 a year in income, paying an accountant £1,200, much of it for sorting a shoebox of receipts. From April 2027 they'll need Making Tax Digital anyway. Switch to an app with AI receipt capture, keep records tidy monthly, and the accountant can move to a lighter fixed fee for quarterly checks and the year-end, plus two planning calls. In this illustrative case, that saves a few hundred pounds a year and buys better advice.</p>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I legally need an accountant?</p>
+    <p class="ob-faq-a">No. You can file your own Self Assessment. But you're responsible for what you submit, whichever tool helped you.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">When does Making Tax Digital affect me?</p>
+    <p class="ob-faq-a">If your qualifying income was over £50,000, it applied from April 2026. Over £30,000, it starts in April 2027, and over £20,000 in April 2028. HMRC says free software options exist.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Which tasks should I hand to AI first?</p>
+    <p class="ob-faq-a">Receipt capture and transaction categorisation. They're low risk, easy to check, and cut what you pay for tidying.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Does Xero's data prove accountants make me more profitable?</p>
+    <p class="ob-faq-a">No, Xero says it's a link, not proof of cause. But it's a decent hint that good advice pays for itself.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>For a small business, the accountant's fee is noticeable, and with quarterly Making Tax Digital updates arriving the temptation to go it alone with AI is real. But one wrong claim or missed relief can cost more than a year of fees. The smart split is simple: AI on the routine, a qualified human on the judgement.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>Before your next accountant meeting, ask an AI tool to review last quarter's transaction categories (strip out account numbers first) and flag anything odd. Turn that into five specific questions and send them in advance, so the meeting is about decisions, not tidying.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more practical AI ideas for your business?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Want to go further? Read about <a class="ob-link" href="#/articles/ai-bookkeeping-setup-before-mtd">setting up AI bookkeeping before Making Tax Digital</a>, or <a class="ob-link" href="#/articles/who-is-liable-when-ai-makes-a-mistake">who is liable when AI gets it wrong</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://ravical.com/resources/ai-impact-on-uk-accounting-clients" target="_blank" rel="noopener noreferrer">Ravical: AI impact on UK accounting clients (survey of 500 UK SMEs)</a>; <a href="https://www.xero.com/uk/media-releases/uk-stronger-together-research/" target="_blank" rel="noopener noreferrer">Xero: Small businesses with an accountant or bookkeeper turn more of every pound into profit</a>; <a href="https://www.gov.uk/government/news/act-now-864000-sole-traders-and-landlords-face-new-tax-rules-in-two-months" target="_blank" rel="noopener noreferrer">HMRC: Act now, 864,000 sole traders and landlords face new tax rules</a>; <a href="https://www.starlingbank.com/news/sole-traders-turn-to-ai-for-tax-and-accounting-advice/" target="_blank" rel="noopener noreferrer">Starling Bank: Sole traders turn to AI for tax and accounting advice</a>.</p>
