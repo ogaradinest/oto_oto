@@ -1,0 +1,179 @@
+<!--
+title: Your startup's memory lives in chat, so make it searchable
+tags: AI Technology, AI Implementation
+date: 2026-12-26
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: UK workers already lose close to 9 hours a week writing emails that fewer than half of recipients fully read, and Slack AI is built to replace the scroll-and-guess with one searchable question.
+author: cristian
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">Say you're three months from quitting to start the thing. You've picked a bank, sorted a logo, and you're agonising over which project tool you'll ditch within a year. Nobody mentions that the chat app you pick on day one is also where your company's whole memory lives. Get it wrong, or never switch on the AI parts, and in eighteen months your two-person team is scrolling threads from March trying to remember what you agreed with a supplier.</p>
+
+<div class="ob-callout">
+  <p>UK workers already lose close to 9 hours a week writing emails that barely 42% of recipients will fully read, and a founder building a comms stack from scratch is about to inherit that mess unless something smarter gets built in from day one.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">9 hrs</div>
+    <div class="ob-stat-label">a week the average UK employee spends drafting emails, from Slack's 2026 survey of 4,000 UK workers, via the Salesforce UK newsroom</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">42%</div>
+    <div class="ob-stat-label">of emails are likely to be fully read and understood by the recipient, per the same survey</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">$18</div>
+    <div class="ob-stat-label">a user a month for Slack Business+ (or $15 annually), the plan that unlocks AI search, daily recaps and file summaries</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">The memory problem you're building in without noticing</h2>
+  <p class="ob-section-sub">Every answer lives in someone's head until the day it doesn't</p>
+
+  <p class="ob-p">Here's the thing about information when you're small: there's no backup person. In a 200-person company, if the one person who remembers a client's odd invoicing request leaves, somebody else probably picked it up. In a three-person startup, if it isn't written down somewhere searchable, it's gone the moment that person is on holiday.</p>
+  <p class="ob-p">Take a founder running a small freight-forwarding startup with two hires. Six weeks in, a driver asks what was agreed about late-delivery refunds with one courier. The answer sits in a thread from five weeks back, under a reply, under an emoji reaction. Without search, that's a fifteen-minute scroll. With Slack AI on, it's one question and an answer with a link to the exact message.</p>
+  <p class="ob-p">That gap compounds. The email stat above isn't really about email, it's about how much of a small company's memory sits in places nobody can search, and how expensive that gets once you're not the only one asking.</p>
+</div>
+
+<!-- ─── SECTION 2 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What Slack AI actually does, and what it costs</h2>
+  <p class="ob-section-sub">Search, recaps and summaries, but only on the plan that includes them</p>
+
+  <p class="ob-p">The core of it is AI search: ask a plain question inside Slack and it pulls the answer out of your own channels, threads and files, with a link back to the source, instead of a list of messages you still have to read.</p>
+  <p class="ob-p">Daily recaps catch you up on channels you follow while you were asleep or stuck in calls, and file summaries let you point Slackbot at a long PDF and ask for the short version. Slack says Slackbot runs on Claude and can reach into connected tools like Salesforce, though as the only admin, you decide what it touches.</p>
+  <p class="ob-p">None of that sits on the free plan. Pro, at $8.75 a user a month ($7.25 annually), gets basic conversation and meeting summaries only, no search. Business+, at $18 a user a month ($15 annually), unlocks AI search, daily recaps and file summaries. For a two or three-person team that's roughly $35-$55 a month combined, cheap against the hours it's meant to save, but it's a deliberate add-on.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Free: no AI search</span>
+    <span class="ob-badge">Pro: $8.75/user/mo, summaries only</span>
+    <span class="ob-badge">Business+: $18/user/mo ($15 annual), full AI search + recaps</span>
+  </div>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions founders ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I have to pay extra just for the AI parts?</p>
+    <p class="ob-faq-a">Yes. Pro includes basic conversation and meeting summaries only. AI search, daily recaps and file summaries come with Business+, at $18 a user a month, or $15 annually.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Isn't this the same as just pasting things into ChatGPT or Claude?</p>
+    <p class="ob-faq-a">Not quite. Slackbot works on your own messages and files where they already sit, and Slack says the models run inside its own cloud rather than a separate app.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will our conversations be used to train AI models?</p>
+    <p class="ob-faq-a">Per Slack's published AI principles, customer messages and files aren't used to train Slack's own models or any third-party model it uses, including Claude.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">We're two people right now, isn't this overkill?</p>
+    <p class="ob-faq-a">Maybe today. But the habit, and the plan, are cheap to set up now and expensive to retrofit once decisions are buried in a workspace nobody can search.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>For an aspiring founder, the tools you pick before you have a team are the tools your team inherits, usually unquestioned. A searchable chat history sounds like a nice-to-have at two people, but it's the difference between onboarding hire four in an afternoon or a week, because they can ask the workspace instead of interrupting you.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, before you onboard anyone, spin up a free Slack workspace, move a month of founder notes or client emails into a few channels, and ask the search a real question you'd otherwise dig for by hand. Decide now, not in month six, whether Business+'s $18 a user is worth it.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more practical AI ideas for your business?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Want to go further? Read about <a class="ob-link" href="#/articles/ai-email-management-sme-7-hours-a-week">how AI can claw back hours from your inbox too</a>, or try <a class="ob-link" href="#/articles/otter-ai-meeting-notes-tool-for-founders">another AI tool that keeps a searchable record of what got said in meetings</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.salesforce.com/uk/news/stories/slack-work-research/" target="_blank" rel="noopener noreferrer">Salesforce UK Newsroom: New Slack Research Shows How UK Employees Can Save 9 Hours a Week</a>; <a href="https://slack.com/intl/en-gb/pricing" target="_blank" rel="noopener noreferrer">Slack: Pricing for subscriptions (Pro and Business+ plans)</a>; <a href="https://slack.com/trust/ai-principles" target="_blank" rel="noopener noreferrer">Slack: AI Principles (data and training policy)</a>.</p>
