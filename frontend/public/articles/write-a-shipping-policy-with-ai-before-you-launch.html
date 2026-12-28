@@ -1,0 +1,185 @@
+<!--
+title: The shipping page that empties baskets before you even launch
+tags: AI Governance, AI Implementation
+date: 2026-12-27
+image: https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80
+excerpt: 40% of shoppers abandon a cart over surprise shipping costs, according to Baymard Institute research, which is exactly what a clear, AI-drafted shipping policy is built to prevent before you ever open for business.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Badge row ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0.25rem; }
+  .ob-badge { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 999px; padding: 0.5rem 1rem; font-size: 0.82rem; font-weight: 700; color: #1a1a3d; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">Every online shop needs a shipping policy, and most founders write it the night before launch by copying whatever a competitor has up. That's how you end up promising next-day delivery you can't guarantee, a returns window that contradicts your actual process, or nothing at all about customs fees on an EU order. AI can draft the whole thing properly in about twenty minutes, as long as you feed it your real numbers first instead of a guess.</p>
+
+<div class="ob-callout">
+  <p>40% of shoppers who abandon an online cart blame extra costs like shipping, tax or fees being higher than expected, according to Baymard Institute research, and UK law already sets a default delivery deadline most founders don't realise they're agreeing to.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">40%</div>
+    <div class="ob-stat-label">share of shoppers who abandon a cart and cite extra costs like shipping, tax or fees as too high, according to Baymard Institute research</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">30 days</div>
+    <div class="ob-stat-label">the maximum UK law allows for delivery by default under the Consumer Rights Act 2015, if your own shipping policy doesn't state a shorter timescale</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">67%</div>
+    <div class="ob-stat-label">share of shoppers who say a poor delivery offering has made them abandon an online purchase, according to DHL's 2026 E-Commerce Trends Report</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What to actually put in it</h2>
+  <p class="ob-section-sub">Five things a shipping policy needs, nothing more</p>
+
+  <p class="ob-p">A working shipping policy covers delivery zones and costs, timescales by method, order cut-off times, what happens when a parcel's late or lost, and how international orders handle customs. Everything beyond that is padding that makes customers stop reading before they reach the part they needed.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Delivery zones and costs</span>
+    <span class="ob-badge">Timescales by method</span>
+    <span class="ob-badge">Order cut-off times</span>
+    <span class="ob-badge">Late or lost parcels</span>
+    <span class="ob-badge">Customs on international orders</span>
+  </div>
+
+  <p class="ob-p" style="margin-top: 1.5rem;">Take a small candle maker selling across the UK and into the EU, used here as a realistic stand-in for any new online shop. She gave an AI tool a short brief: UK delivery in 3 to 5 working days at £3.95, free over £40, EU orders flagged for customs duties paid on arrival. One prompt and two rounds of edits produced a page that would have taken her a week to write alone.</p>
+  <p class="ob-p">The policy is only as good as what you feed it. AI will happily invent a timescale or a return window if you don't give it your real dispatch days and carrier terms, and a confident wrong promise is worse than no promise at all.</p>
+</div>
+
+<!-- ─── SECTION 2 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Getting the prompt right</h2>
+  <p class="ob-section-sub">Feed it your real numbers, not a generic template</p>
+
+  <p class="ob-p">Give the AI your carrier, cut-off time, average dispatch days, the zones you ship to, and who pays customs duties internationally. A prompt built from your own setup produces a policy you can stand behind; a generic one just sounds right.</p>
+  <p class="ob-p">Ask it to flag the Consumer Rights Act's 30-day default so the policy never promises less than UK law already guarantees, and to write in plain English rather than the legalese most templates default to.</p>
+  <p class="ob-p">Then have a person sanity-check the draft before it goes live. AI drafts fast; it doesn't know which supplier is currently running three weeks behind.</p>
+
+  <div class="ob-barrier-grid">
+    <div class="ob-barrier-card">
+      <h4>Your real numbers</h4>
+      <p>Carrier, cut-off, dispatch days, zones and who pays customs</p>
+    </div>
+    <div class="ob-barrier-card">
+      <h4>The legal floor</h4>
+      <p>Never promise less than the Consumer Rights Act's 30-day default</p>
+    </div>
+    <div class="ob-barrier-card">
+      <h4>A human check</h4>
+      <p>AI can't see which supplier is running three weeks behind</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Can AI write a shipping policy that's legally compliant in the UK?</p>
+    <p class="ob-faq-a">It can draft one, but it can't check whether your carrier's promises match the law or your own process, so a quick human check before publishing still matters.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What do I need to tell the AI before I start?</p>
+    <p class="ob-faq-a">Your delivery zones, carrier, cut-off times, average dispatch days, and who pays customs duties internationally, pulled from your actual shipping setup, not guessed.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Does a shipping policy need its own page, separate from my T&amp;Cs?</p>
+    <p class="ob-faq-a">Not legally, but customers expect to find it on its own linked page or inside the FAQ, so split it out even if your T&amp;Cs reference it.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How often should I update it?</p>
+    <p class="ob-faq-a">Any time your carrier, rates or delivery zones change. An out-of-date promise causes more problems than having no page at all.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>A founder without a logistics team is making shipping promises on one carrier contract and a rough guess at dispatch time, which is exactly where a vague or copied policy does the most damage. A late parcel with no clear policy to point to turns into a refund argument instead of a quick, pre-agreed answer.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>Before you launch, write down your actual delivery zones, costs and dispatch days on one page, then ask an AI tool to turn that into a plain-English shipping policy you can publish this week.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more small-business AI guides like this one?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Once your delivery promises are written down, read <a class="ob-link" href="#/articles/write-a-return-and-refund-policy-with-ai-before-you-launch">how to write a return and refund policy with AI before you launch</a>, and <a class="ob-link" href="#/articles/write-terms-and-conditions-with-ai-before-you-launch">pair both with your AI-drafted terms and conditions</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://baymard.com/blog/cart-abandonment-rate" target="_blank" rel="noopener noreferrer">Baymard Institute, "Cart Abandonment Rate: 50 Statistics &amp; Why People Abandon"</a>; <a href="https://www.legislation.gov.uk/ukpga/2015/15/section/28" target="_blank" rel="noopener noreferrer">legislation.gov.uk, Consumer Rights Act 2015, Section 28</a>; <a href="https://www.dhl.com/content/dam/dhl/local/global/dhl-ecommerce/documents/pdf/g0-ec-trends-report-2026.pdf" target="_blank" rel="noopener noreferrer">DHL, "2026 E-Commerce Trends Report"</a>.</p>
