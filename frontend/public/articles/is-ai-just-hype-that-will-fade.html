@@ -1,0 +1,173 @@
+<!--
+title: Hype fades fast, but AI's adoption curve just keeps climbing
+tags: AI Strategy, AI Implementation
+date: 2026-12-29
+image: https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80
+excerpt: About 35% of UK businesses with ten or more staff were using AI by June 2026, almost triple the late-2023 level according to the ONS, which isn't what a passing trend usually looks like.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── Badge row (step list) ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">Plenty of small business owners have sat out a tech wave before and been glad of it. Crypto, the metaverse, NFTs for restaurants, all arrived with the same confident noise AI has now, and most of it quietly disappeared once the headlines moved on. So it's a fair question: why would AI be any different? The honest answer is in how the actual usage numbers behave, not in how loud the marketing gets.</p>
+
+<div class="ob-callout">
+  <p>About 35% of UK businesses with ten or more staff were using at least one AI technology in June 2026, up from around 12% in late 2023, according to the Office for National Statistics. Almost tripling in under three years is not what a fad curve looks like.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">35%</div>
+    <div class="ob-stat-label">share of UK businesses with ten or more staff using at least one AI technology in June 2026, up from around 12% in late 2023, according to the ONS</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">9 in 10</div>
+    <div class="ob-stat-label">roughly how many organisations now report regular use of AI in at least one business function, according to McKinsey's 2026 State of AI survey</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">60%</div>
+    <div class="ob-stat-label">share of organisations expecting to increase their AI investment over the next year, per the same McKinsey research</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Why it feels like hype</h2>
+  <p class="ob-section-sub">The skepticism is earned, not silly.</p>
+
+  <p class="ob-p">Take a small accountancy practice that sat out two previous 'this changes everything' waves, used here as a realistic stand-in for any cautious owner. Both times, interest spiked fast, filled a few trade magazine covers, and then usage among actual businesses never really showed up. Waiting was the right call.</p>
+  <p class="ob-p">A real fad looks like a spike: attention shoots up, early adoption follows, then real usage stalls or shrinks once the novelty wears off and the practical case doesn't hold up. That pattern is visible in the data within a year or two, if you know where to look.</p>
+  <p class="ob-p">AI's adoption curve doesn't look like that. Business use has kept rising since late 2023 rather than spiking and retreating, which is the detail that actually separates a fad from a shift that's sticking.</p>
+</div>
+
+<!-- ─── SECTION 2 ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What the adoption curve actually shows</h2>
+  <p class="ob-section-sub">Measured growth, not a spike.</p>
+
+  <p class="ob-p">The ONS runs its own business survey, independent of any AI vendor, and its numbers show usage rising from around 12% of firms with ten or more staff in late 2023 to around 35% by mid-2026. Even among the smallest businesses, with fewer than ten staff, 28% reported using at least one AI technology. That's not a single viral spike followed by a quiet retreat.</p>
+  <p class="ob-p">McKinsey's research backs the same pattern from inside larger organisations: the share saying AI is scaling across their business rose from 38% to 44% in a year, and most expect to spend more on it next year, not less.</p>
+  <p class="ob-p">The myth mixes up two separate things: hype, meaning loud marketing claims, and adoption, meaning what businesses are actually recorded doing. The marketing noise can be exhausting without the underlying usage being fake.</p>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Hasn't AI hype crashed before, like crypto or the metaverse?</p>
+    <p class="ob-faq-a">Those saw interest spike and then actual usage stall or shrink. AI use among UK businesses has almost tripled since late 2023, according to the ONS, which is a different pattern.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Isn't this just vendors inflating the numbers?</p>
+    <p class="ob-faq-a">The adoption figures here come from the ONS's own business survey and McKinsey's independently run research, not vendor marketing.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Does this mean I need to adopt every new AI tool right away?</p>
+    <p class="ob-faq-a">No. The data shows steady underlying adoption, not that every tool released this month is worth your time.</p>
+  </div>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What's the real risk if I wait it out?</p>
+    <p class="ob-faq-a">Not that AI disappears, but that competitors already building it into their workflow have a head start by the time you decide to catch up.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>A small business owner wearing every hat doesn't have time to chase each new headline, and being skeptical of hype is usually the right instinct. The cost here isn't missing a trend; it's mistaking nearly three years of measured, rising adoption for a spike that's about to pop, and sitting out a shift that quietly keeps climbing anyway.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, pick one repetitive task you already do by hand and spend twenty minutes trying it with one AI tool on its free tier, rather than deciding the whole category based on a headline either way.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more practical AI ideas for your business?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Want to go further? Read about <a class="ob-link" href="#/articles/ai-roi-small-business-without-going-all-in">why small business AI ROI doesn't require going all in</a>, or why <a class="ob-link" href="#/articles/is-it-too-late-to-start-using-ai">starting with AI now still puts you early</a>.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/articles/artificialintelligenceinukbusinesses/2023to2026" target="_blank" rel="noopener noreferrer">Office for National Statistics: Artificial intelligence in UK businesses, 2023 to 2026</a>; <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener noreferrer">McKinsey &amp; Company: The State of AI, Global Survey 2026</a>.</p>
