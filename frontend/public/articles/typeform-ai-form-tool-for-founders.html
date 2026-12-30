@@ -1,0 +1,180 @@
+<!--
+title: Before you build it, let Typeform's AI ask if anyone wants it
+tags: AI Technology, AI Implementation
+date: 2026-12-30
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80
+excerpt: 42% of failed startups say the real killer was nobody wanting what they built, according to CB Insights, and a five-minute AI-built form is the cheapest way to find that out before you do.
+author: cristian
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">You've got the idea. You've maybe even got a logo. What you don't have is proof that a single stranger would pay for it. Before you spend another weekend on a pitch deck, there's a far cheaper test: ask people. Typeform's AI tools just made building that ask take about five minutes instead of an afternoon.</p>
+
+<div class="ob-callout">
+  <p>42% of startups that failed pointed to the same root cause: nobody actually wanted what they'd built, according to CB Insights' review of 101 startup postmortems.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">600M+</div>
+    <div class="ob-stat-label">interactions Typeform's forms handle every year across more than 150,000 customers, by the company's own figures</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">45%</div>
+    <div class="ob-stat-label">jump in forms created in the first month after Typeform's AI builder launched, with time-to-create down 33% (Typeform)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">42%</div>
+    <div class="ob-stat-label">of failed startups that cited 'no market need' as the top reason things fell apart (CB Insights, 101 postmortems)</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1: WHAT TYPEFORM'S AI ACTUALLY DOES ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What Typeform's AI Actually Does</h2>
+  <p class="ob-section-sub">You describe the form, it builds the form</p>
+
+  <p class="ob-p">Typeform's AI Create tool takes a plain description, something like "a waitlist signup that also asks what problem people want solved", and turns it into a working form with sensible question types and logic already in place. No blank-page staring, no wrestling with conditional branching.</p>
+  <p class="ob-p">Its newer AI data enrichment layer quietly fills in gaps too: give it a work email and it can pull company size, industry, and role, so a one-line signup becomes a proper lead record without you asking ten questions and losing half your respondents to form fatigue.</p>
+  <p class="ob-p">A plausible example: an aspiring founder building a meal-kit subscription spends twenty minutes making a seven-question Typeform instead of a generic Google Form. It asks what people currently cook, what they'd pay, and collects emails. Forty responses later, the £28-a-week price point they'd guessed at turns out to be too high, something a spreadsheet of assumptions never would have told them.</p>
+
+  <div class="ob-barrier-grid">
+    <div class="ob-barrier-card">
+      <h4>Describe it in plain words</h4>
+      <p>AI Create drafts the questions, question types and logic for you</p>
+    </div>
+    <div class="ob-barrier-card">
+      <h4>Ask less, learn more</h4>
+      <p>Data enrichment turns a work email into company size, industry and role</p>
+    </div>
+    <div class="ob-barrier-card">
+      <h4>Test the price early</h4>
+      <p>A short form shows whether your guessed price survives real answers</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SECTION 2: WHY A FORM BEATS A GUESS ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Why a Form Beats a Guess</h2>
+  <p class="ob-section-sub">Validation is the cheapest insurance you'll ever buy</p>
+
+  <p class="ob-p">The CB Insights number above is the uncomfortable one: the single biggest killer of startups isn't funding, or competition, or a bad logo. It's building something nobody asked for. A short, well-aimed form, sent to twenty real prospective customers before you write a line of code or sign a lease, is the fastest way to find out whether your idea survives contact with actual people.</p>
+  <p class="ob-p">This isn't about replacing a proper customer interview. It's about doing the first, cheapest pass of validation in the time it takes to make a coffee, then using what you learn to decide whether the longer conversations are even worth having. If you haven't pinned down who those twenty people should be yet, start with <a class="ob-link" href="#/articles/ideal-customer-profile-with-ai">building your ideal customer profile with AI</a>.</p>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I need any coding or design skill to use Typeform's AI builder?</p>
+    <p class="ob-faq-a">No. You type a plain description of what you want to ask and who you're asking, and the AI drafts the questions, logic and layout for you to edit.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How much does Typeform's AI tier cost?</p>
+    <p class="ob-faq-a">Typeform runs a free plan with limited responses, and paid plans that add the AI builder and data enrichment start in the tens of pounds a month; check typeform.com/pricing for the current UK tiers, since pricing changes.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Can I use this before I've even registered my company?</p>
+    <p class="ob-faq-a">Yes, and that's the point. A validation form costs nothing but time, so it's one of the first things worth doing, well before you commit to a company name or a lease.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What's actually different from a free Google Form?</p>
+    <p class="ob-faq-a">The AI builder writes smarter question logic for you, and the data enrichment can turn a bare email address into a fuller lead profile automatically, which a basic form tool won't do.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>An aspiring founder doesn't have a research budget, let alone a research team. What they do have is an idea and a group of people they could ask, if asking didn't take all evening to set up. An AI-built form collapses that setup time to almost nothing, which matters because the main reason early validation gets skipped isn't that founders don't believe in it, it's that building the thing to ask the question always felt like its own small project.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, write down the one assumption your business idea depends on most, then use Typeform's AI builder to turn it into a five-question form and send it to twenty people who match your target customer, before you spend another pound building anything else.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more AI tools worth a founder's time?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Once the answers are in, the next step is <a class="ob-link" href="#/articles/validate-your-business-idea-with-ai-before-you-launch">testing your business idea with AI before it costs you a penny</a>, so the form becomes the start of your validation rather than the whole of it.</p>
+
+<p class="ob-sources">Sources: <a href="https://typeform.com/blog/typeform-launches-ai-data-enrichment-to-improve-lead-conversion" target="_blank" rel="noopener noreferrer">Typeform – AI data enrichment to improve lead conversion</a>; <a href="https://www.inc.com/erik-sherman/42-percent-of-startups-that-fail-trip-over-this-one-critical-avoidable-point.html" target="_blank" rel="noopener noreferrer">Inc.com – CB Insights analysis of why startups fail</a>.</p>
