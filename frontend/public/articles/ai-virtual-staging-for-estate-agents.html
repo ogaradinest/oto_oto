@@ -1,0 +1,183 @@
+<!--
+title: Empty flats sit unlet until AI puts a sofa in the photos
+tags: AI for Marketing & Sales, AI Implementation
+date: 2026-12-31
+image: https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80
+excerpt: 49% of agents say staging cuts time on market, and AI now does the job for about the price of a takeaway instead of a stylist's invoice.
+author: dan
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  /* ── Step badges ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">Picture an empty new-build flat: bare walls, laminate floor, photographed before anyone's hung a curtain. That listing sits on Rightmove looking like nobody lives there, and buyers scroll past it. A small letting agency had three units doing exactly this until someone ran the photos through an AI staging tool instead of booking a stylist. Twenty minutes later, every room had a sofa, a rug and a table that never left a warehouse.</p>
+
+<div class="ob-callout">
+  <p>49% of agents say staging cuts time on market. AI now does the same job for about the price of a takeaway for two.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">49%</div>
+    <div class="ob-stat-label">of sellers' agents say staging reduces how long a property sits on the market (National Association of Realtors, 2025 Profile of Home Staging)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">29%</div>
+    <div class="ob-stat-label">of agents say staging lifts the offer buyers make, typically by 1-10% (NAR, 2025)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">$24-30</div>
+    <div class="ob-stat-label">the going rate per photo for AI virtual staging through tools like BoxBrownie, against £1,000+ to dress one room with real furniture</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1: THE EMPTY-ROOM PROBLEM ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">The empty-room problem</h2>
+  <p class="ob-section-sub">Bare walls don't sell themselves</p>
+
+  <p class="ob-p">Buyers and renters struggle to judge scale and lifestyle from an empty room. A sofa and a rug show where the seating area ends and the walking space begins; without them, every photo looks like a sad storage unit. Agents have known this for years, which is why staging exists. It's just never been cheap or fast enough to use on every listing.</p>
+  <p class="ob-p">That six-person agency had 40-odd managed properties and a habit of leaving new-build flats to sell themselves on 'blank canvas' appeal. It wasn't working: three units had sat unlet for over three weeks each, and the photos were the first thing anyone blamed.</p>
+</div>
+
+<!-- ─── SECTION 2: WHAT AI STAGING ACTUALLY LOOKS LIKE ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What AI staging actually looks like</h2>
+  <p class="ob-section-sub">Upload a photo, pick a style, get a furnished room back</p>
+
+  <p class="ob-p">The process is closer to a phone filter than a renovation project. Upload the empty-room photo, choose a furniture style, and the tool fills it in within minutes rather than the days a physical dressing service needs to deliver and later collect furniture. Most platforms, BoxBrownie among them, charge per image rather than per listing, which is what makes it realistic to use on everything, not just one flagship property. Online shops have been doing the same thing with <a class="ob-link" href="#/articles/ai-product-photography-online-shop-case-study">the same AI photo tools retailers use to cut listing time</a>.</p>
+  <p class="ob-p">The agency ran all three stuck flats through it the same afternoon, modern-minimal style to match the target tenant. Total spend came to under £100 for all three combined, against the £1,000-plus a single staged room would have cost with real furniture hire.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Upload the empty-room photo</span>
+    <span class="ob-badge">Pick a furniture style</span>
+    <span class="ob-badge">Get the staged image back in minutes</span>
+    <span class="ob-badge">Re-list with new photos</span>
+  </div>
+</div>
+
+<!-- ─── SECTION 3: WHAT CHANGED ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">What changed</h2>
+  <p class="ob-section-sub">Three flats, one afternoon, a different result</p>
+
+  <p class="ob-p">Enquiries on the three flats roughly doubled over the following fortnight. Two let within ten days of the new photos going up; the third took longer but still beat its original void period. One small agency's experience, not a controlled trial, but it matches what the wider staging research keeps finding: a lived-in room sells itself.</p>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small agencies ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I have to say a photo is virtually staged?</p>
+    <p class="ob-faq-a">Yes, always label it clearly as 'virtually staged'. It's standard practice and keeps you clear of rules on misleading representations.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Which rooms benefit most?</p>
+    <p class="ob-faq-a">Living rooms, the main bedroom, and any kitchen-diner with space for a table. Empty versions of these are hardest to read, so they gain the most.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">How much does it cost a small agency?</p>
+    <p class="ob-faq-a">Most tools charge per image, typically $20-30 a photo, so a whole property usually costs less than an hour of a stylist's time.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Does it work for rentals, not just sales?</p>
+    <p class="ob-faq-a">Yes, arguably more so: rental listings are judged on photos alone far more often, and every week a void continues costs money.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>A small lettings or estate agency can't usually justify a staging budget on every listing the way a national chain can, so empty new-builds and tired rentals often go up with the worst possible photos. AI staging removes that excuse: the cost per image is low enough to use on every property, and it closes a real gap against bigger competitors with proper marketing budgets.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, take your worst-performing empty listing, run its photos through one AI staging tool's cheapest trial, and compare enquiries after a week against the unstaged version.</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more practical AI ideas for small agencies and local businesses?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-p" style="margin-top: 0.5rem;">Once the photos are pulling in more enquiries, the next question is which ones are worth your time: see <a class="ob-link" href="#/articles/ai-real-estate-agents-lead-qualification">where UK estate agents actually spend their AI budget</a>, with lead qualification at the top of the list.</p>
+
+<p class="ob-sources">Sources: <a href="https://www.nar.realtor/newsroom/nar-report-reveals-home-staging-boosts-sale-prices-and-reduces-time-on-market" target="_blank" rel="noopener noreferrer">National Association of Realtors – 2025 Profile of Home Staging</a>; <a href="https://morphed.app/stats/virtual-staging-statistics" target="_blank" rel="noopener noreferrer">Morphed – Virtual Staging Statistics</a>; <a href="https://www.boxbrownie.com/virtual-staging" target="_blank" rel="noopener noreferrer">BoxBrownie – Virtual Staging</a>.</p>
