@@ -1,0 +1,175 @@
+<!--
+title: Your insurance may have quietly stopped covering your AI mistakes
+tags: AI Governance, AI Strategy
+date: 2027-01-02
+image: https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80
+excerpt: Nearly 70% of UK businesses already use AI, yet insurers have spent the past year quietly adding wording that excludes exactly that kind of claim.
+author: cristian
+-->
+
+<style>
+  /* ── Base ── */
+  .ob-lead { font-size: 1.2rem; line-height: 1.85; color: #374151; margin-bottom: 2rem; }
+  .ob-p { font-size: 1rem; line-height: 1.8; color: #374151; margin-bottom: 1.1rem; }
+  .ob-p:last-child { margin-bottom: 0; }
+  .ob-link { color: #FF6B2C; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,107,44,0.35); padding-bottom: 1px; }
+
+  /* ── Opening callout ── */
+  .ob-callout { background: #fff8f5; border-left: 4px solid #FF6B2C; padding: 1.4rem 1.75rem; margin: 2rem 0 2.5rem; border-radius: 0 12px 12px 0; }
+  .ob-callout p { margin: 0; font-size: 1.1rem; color: #1a1a3d; font-weight: 600; line-height: 1.7; }
+
+  /* ── Stats bar ── */
+  .ob-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+  .ob-stat { text-align: center; background: #f9fafb; border-radius: 14px; padding: 1.5rem 1rem; border: 1px solid #e5e7eb; }
+  .ob-stat-num { font-size: 2rem; font-weight: 900; color: #FF6B2C; line-height: 1; }
+  .ob-stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; font-weight: 500; }
+
+  /* ── Section containers ── */
+  .ob-section { border: 1.5px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; margin: 2.5rem 0; position: relative; }
+  .ob-section::before { content: ''; position: absolute; top: -1.5px; left: 2rem; right: 2rem; height: 4px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); border-radius: 0 0 4px 4px; }
+  .ob-section-title { font-size: 2.5rem; font-weight: 900; color: #1a1a3d; line-height: 1.1; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .ob-section-sub { font-size: 0.95rem; color: #9ca3af; font-weight: 400; margin: 0 0 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6; }
+
+  /* ── Comparison cards ── */
+  .ob-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0; }
+  .ob-compare-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; }
+  .ob-compare-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.6rem; }
+  .ob-compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb; gap: 1rem; }
+  .ob-compare-row:last-child { border-bottom: none; }
+  .ob-compare-name { font-size: 0.88rem; color: #374151; font-weight: 600; }
+  .ob-compare-num { font-size: 1.1rem; color: #FF6B2C; font-weight: 900; white-space: nowrap; }
+
+  /* ── Tier cards ── */
+  .ob-barrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0.5rem 0; }
+  .ob-barrier-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden; }
+  .ob-barrier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #FF6B2C, #ff9a6c); }
+  .ob-barrier-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a1a3d; margin: 0.4rem 0 0.4rem; }
+  .ob-barrier-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; margin: 0; }
+
+  /* ── FAQ dark section ── */
+  .ob-section.ob-dark-section { background: #1a1a3d; border-color: #1a1a3d; }
+  .ob-section.ob-dark-section::before { background: linear-gradient(90deg, #FF6B2C, #ff9a6c 60%, transparent); }
+  .ob-section.ob-dark-section .ob-section-title { color: white; }
+  .ob-section.ob-dark-section .ob-section-sub { color: #6b7280; border-bottom-color: rgba(255,255,255,0.08); }
+  .ob-faq-item { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ob-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ob-faq-q { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+  .ob-faq-a { font-size: 0.88rem; color: #9ca3af; line-height: 1.7; margin: 0; }
+
+  /* ── SMB relevance box ── */
+  .ob-smb { background: #f7f8fc; border-left: 4px solid #1a1a3d; padding: 1.4rem 1.75rem; margin: 2.5rem 0; border-radius: 0 12px 12px 0; }
+  .ob-smb-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a3d; margin-bottom: 0.5rem; }
+  .ob-smb p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── Suggested action box ── */
+  .ob-action { background: #fff8f5; border: 1.5px solid rgba(255,107,44,0.25); border-radius: 16px; padding: 1.6rem 1.85rem; margin: 1.5rem 0 2.5rem; }
+  .ob-action-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6B2C; margin-bottom: 0.5rem; }
+  .ob-action p { margin: 0; font-size: 0.98rem; color: #374151; line-height: 1.75; }
+
+  /* ── CTA ── */
+  .ob-cta-wrap { text-align: center; margin: 2.5rem 0; padding: 2rem; background: #1a1a3d; border-radius: 20px; }
+  .ob-cta-wrap p { color: #d1d5db; font-size: 0.95rem; margin: 0 0 1rem; }
+  .ob-cta-btn { display: inline-block; background: #FF6B2C; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem; border-radius: 999px; text-decoration: none; }
+
+  /* ── Sources line ── */
+  .ob-sources { font-size: 0.8rem; color: #9ca3af; line-height: 1.6; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #f3f4f6; }
+  .ob-sources a { color: #9ca3af; text-decoration: underline; }
+
+  /* ── Step badges ── */
+  .ob-badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+  .ob-badge { background: #fff8f5; border: 1px solid rgba(255,107,44,0.25); color: #FF6B2C; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; }
+
+  @media (max-width: 620px) {
+    .ob-section { padding: 1.75rem 1.25rem; }
+    .ob-section-title { font-size: 1.8rem; }
+    .ob-barrier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="ob-lead">You've been weighing whether to let an AI tool handle something customer-facing (quotes, reports, first-draft replies), and one nagging question keeps showing up: what happens if it gets something badly wrong? Most owners assume their insurance would step in, the same way it would for a human mistake. For a growing number of UK small businesses, that assumption is quietly wrong, and the cheap time to find out is before a claim lands on your desk, not after.</p>
+
+<div class="ob-callout">
+  <p>Nearly 70% of UK businesses are already using AI or planning to, while insurers on both sides of the Atlantic have spent the past year quietly adding wording that excludes exactly that kind of claim.</p>
+</div>
+
+<div class="ob-stat-row">
+  <div class="ob-stat">
+    <div class="ob-stat-num">70%</div>
+    <div class="ob-stat-label">of UK businesses are already using AI or planning to, per a Moneypenny survey reported by Insurance Business UK</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">80%+</div>
+    <div class="ob-stat-label">of insurers' filings for AI-exclusion wording on general liability policies were approved by US regulators, some attaching from January 2026 (Verisk data, via MoneyGeek)</div>
+  </div>
+  <div class="ob-stat">
+    <div class="ob-stat-num">58%</div>
+    <div class="ob-stat-label">of small businesses were using generative AI by 2025, up from 40% a year earlier (US Chamber of Commerce)</div>
+  </div>
+</div>
+
+<!-- ─── SECTION 1: WHY YOUR POLICY MIGHT GO QUIET ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Why your policy might go quiet</h2>
+  <p class="ob-section-sub">Standard wording wasn't written with a chatbot in mind</p>
+
+  <p class="ob-p">Professional indemnity is the cover most owners assume travels with them into AI use, the same way it protects against a junior staffer's mistake. But that wording was built around human error. Hiscox rewrote its technology PI policy in 2025 specifically because standard terms left it unclear whether an algorithm's mistake counted the same as a person's.</p>
+  <p class="ob-p">On general liability, the shift is more concrete. In the US, insurance data firm Verisk introduced optional AI-exclusion endorsements at the start of 2026, and regulators approved most of the filings to attach them. A policy renewed in the past year can carry wording that wasn't there twelve months earlier, with no announcement from the insurer.</p>
+  <p class="ob-p">Take a twelve-person marketing agency that started using an AI tool to draft client performance reports. One report overstated a campaign's results, the client disputed the invoice, and the insurer's adjuster pointed to a clause excluding "algorithmic decision-making" that had slipped into the renewal pack two months earlier without anyone noticing.</p>
+  <p class="ob-p">Insurance is only half of that picture. The other half is <a class="ob-link" href="#/articles/who-is-liable-when-ai-makes-a-mistake">who's liable when your AI tool makes a mistake</a> in the first place.</p>
+</div>
+
+<!-- ─── SECTION 2: THREE QUESTIONS FOR YOUR BROKER ─── -->
+<div class="ob-section">
+  <h2 class="ob-section-title">Three questions for your broker</h2>
+  <p class="ob-section-sub">It's usually one phone call, not a new policy</p>
+
+  <p class="ob-p">Fixing this rarely means starting from scratch. It means three specific questions to whoever already handles your cover, asked plainly enough that a vague answer counts as a red flag.</p>
+  <p class="ob-p">Does my professional indemnity wording name AI-assisted work, or is it silent on it? Silence isn't the same as cover. Does my cyber policy respond if an AI vendor I rely on has an outage or a data leak, not just if I'm hacked directly?</p>
+  <p class="ob-p">And is a dedicated AI-liability product worth comparing? Several UK insurers, Hiscox among them, now sell one as a straightforward add-on rather than a full rewrite, and it's often the cheapest way to close the gap.</p>
+
+  <div class="ob-badge-row">
+    <span class="ob-badge">Is AI named in your PI wording?</span>
+    <span class="ob-badge">Does cyber cover an AI vendor's failure?</span>
+    <span class="ob-badge">Is an AI-liability add-on available?</span>
+  </div>
+</div>
+
+<!-- ─── DARK: QUICK ANSWERS ─── -->
+<div class="ob-section ob-dark-section">
+  <h2 class="ob-section-title">Quick Answers</h2>
+  <p class="ob-section-sub">The questions small business owners ask most</p>
+
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Do I need a whole new policy just because staff use ChatGPT for emails?</p>
+    <p class="ob-faq-a">No. Low-stakes use like drafting internal emails rarely changes your risk enough to matter. The gap widens once AI touches client deliverables or decisions you'd be liable for if a person got them wrong.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Will my insurer drop me if I tell them I use AI?</p>
+    <p class="ob-faq-a">Unlikely, and staying quiet is riskier. Insurers increasingly ask about AI use at renewal, and an undisclosed change can itself give them grounds to dispute a claim later.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">Is this only a problem for bigger companies running AI agents?</p>
+    <p class="ob-faq-a">No. The exclusions insurers are adding typically cover any generative AI use, including a solo founder using a chatbot for customer replies.</p>
+  </div>
+  <div class="ob-faq-item">
+    <p class="ob-faq-q">What's the cheapest way to close the gap?</p>
+    <p class="ob-faq-a">A short call to your existing broker first. Several UK insurers already sell affirmative AI-liability wording as an add-on, rather than requiring a brand new policy.</p>
+  </div>
+</div>
+
+<div class="ob-smb">
+  <div class="ob-smb-label">Why this matters for you</div>
+  <p>A five-person shop has no in-house legal team to spot a new exclusion clause buried in a renewal pack, and no spare budget to absorb a five-figure dispute personally if a policy doesn't respond. The AI tool itself is rarely the expensive part of this story. An uninsured gap nobody knew existed usually is.</p>
+</div>
+
+<div class="ob-action">
+  <div class="ob-action-label">Try this next</div>
+  <p>This week, call your broker and ask the three questions above directly: is AI named in your professional indemnity wording, does your cyber cover respond to an AI vendor's failure, and is an affirmative AI-liability add-on available to you?</p>
+</div>
+
+<div class="ob-cta-wrap">
+  <p>Want more small-business AI guides like this one?</p>
+  <a class="ob-cta-btn" href="https://otobrothers.co.uk/blog" target="_blank" rel="noopener noreferrer">Follow otobrothers for more</a>
+</div>
+
+<p class="ob-sources">Sources: <a href="https://www.insurancebusinessmag.com/uk/news/professional-liability/hiscox-launches-first-affirmative-ai-liability-cover-in-uk-market-540863.aspx" target="_blank" rel="noopener noreferrer">Insurance Business UK – Hiscox launches first affirmative AI liability cover in UK market</a>; <a href="https://www.moneygeek.com/insurance/business/general-liability/generative-ai-exclusion/" target="_blank" rel="noopener noreferrer">MoneyGeek – Your Business Insurance May Have Dropped AI Coverage in January 2026</a>; <a href="https://www.policybee.co.uk/blog/insurance-for-ai-risks" target="_blank" rel="noopener noreferrer">PolicyBee – Insurance for AI risks</a>.</p>
